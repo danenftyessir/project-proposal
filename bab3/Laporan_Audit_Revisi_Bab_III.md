@@ -106,7 +106,7 @@ python tools/render_gambar_III_1.py bab3/gambar/gambar-III-1.png
 ```
 
 ```bash
-python tools/build_bab34_docx.py 3 --figure bab3/gambar/gambar-III-1.png --figure-width 14.6 --renderer word
+python tools/build_bab34_docx.py 3 --figure bab3/gambar/gambar-III-1.png --figure-width 14.0 --renderer word
 ```
 
 ## 9. Pengujian dan validasi
@@ -124,3 +124,79 @@ python tools/build_bab34_docx.py 3 --figure bab3/gambar/gambar-III-1.png --figur
 | Tabel dan diagram | Diperiksa pada gambar halaman hasil Word; terbaca, huruf diagram 7–7,5 pt |
 
 Batas pemeriksaan: nomor halaman sitasi diambil dari versi lengkap yang sudah diaudit sebelumnya dan tidak dibuka ulang ke PDF sumber pada sesi ini. Audit bahasa dilakukan dengan linter dan pembacaan sendiri, tanpa audit a09.
+
+## Pembaruan: penghapusan penanda Bab III (18 November 2026)
+
+Keempat penanda dihapus berdasarkan jawaban pengguna:
+
+| Penanda | Dasar | Rumusan baru |
+| --- | --- | --- |
+| Pemilik M2a | Pengguna: M2a milik penulis | "M2a dibangun penulis sebagai bagian *AI/NLP Semantic Claim Intelligence* (subbab I.5)."; tanda bintang dan catatan pada Gambar III.1 dihapus |
+| Kontrak antarblok | Pengguna: sudah disepakati | "Kedua kontrak ini disepakati bersama dua bagian capstone lainnya." |
+| Kebijakan LLM | Pengguna: belum ada kebijakan | Kriteria pemilihan (izin RSIA mitra, risiko identifikasi ulang, biaya) ditetapkan sebelum langkah 2 |
+| Format ekspor SIMRS | `Penyelarasan Pemahaman Capstone.md` tidak menyebut format; penerimaan dokumen adalah tugas bagian *Health Data*; OCR di luar lingkup | Langkah 1: format teks berkas masukan ditetapkan bersama bagian *Health Data* sesuai kontrak masukan |
+
+Catatan yang perlu ditinjau:
+- `Penyelarasan Pemahaman Capstone.md` butir terbuka 1 masih mencatat persetujuan skema temuan sebagai "Belum dibahas", sedangkan pengguna menyatakan kontrak sudah disepakati. Dokumen penyelarasan perlu diperbarui agar tidak bertentangan.
+- Pada 182 PDF berkas klaim di `RSIA-source`, kepala dokumen CPPT tidak terdeteksi; CPPT hanya tersedia sebagai foto contoh. Sumber teks CPPT untuk data penelitian perlu dipastikan bersama bagian *Health Data* dan RSIA mitra.
+
+Bab III tetap 3 halaman (TA1 bab 3 hlm. 12–14; gabungan hlm. 43–45).
+
+## Pembaruan: definisi modul M1–M4 (18 November 2026)
+
+- Pembuka III.2 kini mendefinisikan kelima modul secara eksplisit: "Sistem terdiri atas lima modul. M1 memecah kedua dokumen menjadi proposisi yang menyimpan posisi kalimat asalnya. M2a membentuk temuan dengan aturan tanpa LLM, sedangkan M2b membentuk temuan dengan RAG. M3 menyatukan temuan keduanya secara *union* lalu mendeduplikasinya, dan M4 mengukur ketiga konfigurasi terhadap label acuan."
+- Di III.2.2, "modul itu" diganti menjadi "kelima modul tersebut".
+- Agar tetap 3 halaman tanpa mengubah huruf, margin, atau spasi:
+  - Kalimat "Seluruh pilihan pada Tabel III.1 masih sementara dan belum diuji" dihapus karena sudah dinyatakan judul dan kepala kolom Tabel III.1.
+  - Baris RAG pada Tabel III.1 dipadatkan.
+  - Langkah 3 Tabel III.2 dipadatkan; batasan bahwa pemeriksaan informal rentan bias dan angkanya tidak dilaporkan tetap dipertahankan.
+  - Langkah 5 kini merujuk ke daftar pembekuan di subbab IV.1. Dengan demikian, rekomendasi lintas bab tentang kesamaan daftar pembekuan Bab III dan IV ikut terselesaikan.
+- Bab III tetap 3 halaman: TA1 bab 3 hlm. 12–14; gabungan hlm. 43–45.
+
+## Pembaruan: ruang cadangan tata letak (18 November 2026)
+
+Di VS Code Office Viewer, Bab III meluap ke halaman berikutnya karena ruang tersisa di halaman terakhir pada render Word kurang dari satu baris (±21 pt). Untuk memberi cadangan sekitar empat baris (±80 pt) tanpa mengubah huruf, margin, atau spasi:
+- Pengantar III.2.3 dipadatkan; isinya tetap: kakas, waktu pemilihan LLM, dan ketiga kriteria.
+- Paragraf modul dan paragraf III.2.2 dirapatkan untuk menghapus baris yatim. Rujukan "M2a juga dibangun penulis (subbab I.5)" dipertahankan, sedangkan posisi M2a di bagian AI/NLP tetap terlihat pada Gambar III.1.
+- Langkah 1 Tabel III.2 kini berbunyi "format teks berkas masukan bersama bagian *Health Data*".
+
+Hasil render Word: TA1 bab 3 hlm. 12–14; gabungan hlm. 41–43. Penampil selain Word dapat menata halaman sedikit berbeda; acuan akhirnya PDF hasil ekspor Word.
+
+## Pembaruan: pengenalan bagian capstone di III.2.2 (18 November 2026)
+
+- Masalah: nama *Claim Review & Resolution Engineering* muncul dengan rujukan "(subbab I.4)". Padahal I.4 adalah Batasan Masalah dan tidak menyebut nama bagian; ketiga bagian capstone tidak pernah diperkenalkan di teks.
+- Perbaikan (atas pilihan pengguna, hanya di III.2.2): kalimat pertama III.2.2 kini menyebut *Health Data & Cross-Episode Reconciliation* (penyiapan data per episode) dan *Claim Review & Resolution Engineering* (rekonsiliasi dan tindak lanjut). Rujukan subbab I.4 kini hanya dipakai untuk batas lingkup: "Rekonsiliasi temuan sesudah M3 berada di luar evaluasi penelitian ini (subbab I.4)."
+- Agar cadangan sekitar empat baris tetap ada, beberapa frasa di III.2.2 dan baris M4 pada Tabel III.1 dipadatkan tanpa mengubah klaim.
+
+## Pembaruan: penyelarasan batas antarbidang dari handoff anggota tim (27 November 2026)
+
+Rincian lengkap (pemetaan butir handoff, perubahan pendukung, konflik, dan batas pemeriksaan) ada di `bab1/Catatan_Revisi_Handoff_Bab_III.md`. Ringkasan khusus Bab III:
+
+- Modul baru M0 (pengatur pemicu) dan baris "Pemicu pemeriksaan (M0)" pada Tabel III.1. Baris "Pengukuran (M4)" dihapus karena isinya sudah ada di I.4 dan I.5.
+- M3 dan M4 dinyatakan sebagai konfigurasi evaluasi pada satu versi dokumen per episode. Bagian *Claim Review* menerima temuan mentah M2a dan M2b, bukan keluaran M3.
+- Kontrak masukan per entri dengan pengenal pasien tersamar, episode, dokumen, versi, dan entri. Kontrak keluaran berupa temuan mentah dengan ID temuan, komponen asal, dan *evidence locator* per lokasi bukti. Definisi temuan yang sama dipakai bersama bagian *Claim Review*.
+- Gambar III.1 digambar ulang. Tambahannya: simulasi pencatatan prototipe sebagai sumber versi, panah versi baru dan catatan perubahan ke bagian *Claim Review*, putaran tindak lanjut → tenaga kesehatan memperbaiki dokumen → versi baru → pemeriksaan ulang, permintaan pemeriksaan penuh, dan simpul temuan mentah.
+- Istilah "resume medis atau padanannya", cakupan rawat inap atau rawat jalan, dan penyebutan "RSIA yang menjadi mitra capstone".
+- Huruf tabel Bab III diubah menjadi 9 pt agar sama dengan tabel Bab IV; lebar kolom disesuaikan.
+- Hasil render Word: TA1 bab 3 hlm. 12–14; gabungan hlm. 41–43. Sisa ruang di halaman terakhir sekitar 28 pt (sebelumnya sekitar 80 pt).
+
+## Pembaruan: tanggapan Raihaan (27 November 2026)
+
+Rincian ada di `bab1/Catatan_Revisi_Handoff_Bab_III.md` bagian E. Perubahan di Bab III:
+
+- Kontrak masukan memuat pengenal entri, revisi, dan isian.
+- *Evidence locator* menunjuk posisi kutipan dalam isian; isian kosong ditunjuk tanpa kutipan.
+- Temuan mentah "disimpan tanpa diubah".
+- Definisi temuan yang sama dibatasi "dalam satu pemeriksaan".
+- Unsur "konteks kejadian" dikeluarkan dari isi temuan mentah.
+- Pada Gambar III.1, simpul sumber versi menjadi "Simulasi pencatatan prototipe (awal: data SIMRS terdeidentifikasi)" dan M1 mewarisi pengenal entri dan isian.
+
+Hasil render Word: Bab III tetap 3 halaman (TA1 bab 3 hlm. 12–14; gabungan hlm. 41–43), dengan sisa ruang di halaman terakhir sekitar 39 pt.
+
+## Pembaruan: tanggapan kedua Raihaan (29 November 2026)
+
+Rincian ada di `bab1/Catatan_Revisi_Handoff_Bab_III.md` bagian G. Perubahan: panah ke-7 Gambar III.1 menjadi "perbaikan dokumen"; kontrak masukan memuat kode kelompok ibu–bayi terverifikasi; kontrak keluaran memuat penanda selesai pemeriksaan per versi dokumen (juga bila tanpa temuan) dan menyebut penyimpanan temuan mentah di layanan *Health Data*; Tabel III.2 langkah 1 memuat konvensi posisi. Render Word: TA1 bab 3 hlm. 12–14, sisa sekitar 19 pt; gabungan hlm. 41–43.
+
+## Pembaruan: tanggapan Abizzar (30 November 2026)
+
+Rincian ada di `bab1/Catatan_Revisi_Handoff_Bab_III.md` bagian H. Definisi temuan yang sama memakai kriteria taksonomi dan lokasi bukti beririsan pada isian dan revisi yang sama; kontrak keluaran memuat isi penanda selesai serta ID pemeriksaan, waktu dibuat, versi aturan atau model, kriteria taksonomi, dan peran lokasi bukti; "resume medis atau padanannya" menjadi "resume medis". Lebar Gambar III.1 menjadi 14,0 cm (perintah build: `--figure-width 14.0`). Render Word: hlm. 12–14, sisa sekitar 7 pt.

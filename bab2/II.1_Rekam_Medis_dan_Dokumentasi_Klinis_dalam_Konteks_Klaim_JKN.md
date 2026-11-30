@@ -26,7 +26,7 @@ KMK 1596/2024 mewajibkan ringkasan pasien pulang (discharge summary) dibuat bagi
 
 Permenkes 24/2022 menetapkan isi minimum rekam medis yang diberikan kepada pasien rawat inap saat pulang, yaitu identitas pasien, hasil pemeriksaan fisik dan penunjang, diagnosis, pengobatan, rencana tindak lanjut, serta nama dan tanda tangan tenaga kesehatan (Pasal 26, hlm. 11–12). Permenkes 26/2021 menggunakan istilah resume medis untuk dokumen sumber pengodean klaim, sedangkan Panduan SATUSEHAT memetakan resume medis rawat inap ke jenis dokumen Hospital Discharge Summary dengan kode LOINC 34105-7.
 
-Dalam penelitian ini, resume medis merujuk pada ringkasan pasien pulang untuk rawat inap. Untuk rawat jalan dan IGD, dokumen pembanding disebut dokumen ringkasan pelayanan. Penamaan tersebut merupakan istilah operasional penelitian dan tidak menyatakan bahwa seluruh jenis pelayanan menggunakan formulir yang sama.
+Dalam penelitian ini, resume medis merujuk pada ringkasan pasien pulang untuk rawat inap. Istilah yang sama dipakai untuk resume medis pada rawat jalan dan IGD. Penamaan tersebut merupakan istilah operasional penelitian dan tidak menyatakan bahwa seluruh jenis pelayanan menggunakan formulir yang sama.
 
 ### II.1.4 Variabel dan Metadata Rekam Medis Elektronik Rawat Inap
 

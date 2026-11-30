@@ -145,3 +145,7 @@ python tools/build_gabungan.py 4 --figure bab3/gambar/gambar-III-1.png --figure4
 | Tata letak | Diperiksa pada gambar halaman. Kolom tabel diperlebar setelah pemeriksaan pertama memotong kata ("Ketergantung-an", "Negati-f", "No."); Gantt chart terbaca pada lebar 14,6 cm |
 
 Batas pemeriksaan: tanpa audit a07, a09, atau a10. Isi docx Bab I tidak dibandingkan ulang karena tidak berubah sejak sinkronisasi sebelumnya.
+
+## Pembaruan: penyelarasan dengan handoff antarbidang (27 November 2026)
+
+Rincian ada di `bab1/Catatan_Revisi_Handoff_Bab_III.md` bagian F. Ringkasnya: T4 kini membangun M0, M3, dan M4; kriteria deduplikasi M3 mengikuti kriteria kesamaan temuan yang disepakati pada T1; "skema temuan" diganti "temuan mentah"; istilah resume medis atau padanannya dan RSIA mitra capstone; label T4 pada Gambar IV.1 diperbarui. IV.3 (risiko) tidak dihapus karena perlu konfirmasi pembimbing. Render Word: TA1 bab 4 isi bab hlm. 1–6; gabungan Bab 1–4 53 hlm., Bab IV mulai hlm. 44.

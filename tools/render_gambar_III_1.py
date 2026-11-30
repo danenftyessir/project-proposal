@@ -4,7 +4,7 @@ Sumber yang dapat disunting: berkas ini dan blok Mermaid pada
 `bab3/Bab_III_Draft.md`. Keduanya harus memuat node, panah, dan label yang
 sama; berkas ini hanya menambah tata letak.
 
-Satuan koordinat adalah sentimeter pada ukuran cetak (14,6 cm x 6,8 cm),
+Satuan koordinat adalah sentimeter pada ukuran cetak (lebar 14,6 cm),
 sehingga ukuran huruf di bawah adalah ukuran huruf pada halaman.
 
 Pemakaian:
@@ -22,7 +22,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 plt.rcParams["font.family"] = "Times New Roman"
 plt.rcParams["svg.fonttype"] = "none"
 
-W, Y0, Y1 = 14.6, 0.85, 7.65        # cm
+W, Y0, Y1 = 14.6, 0.95, 8.68         # cm
 FS, FS_E = 7.5, 7.0                 # pt: node/klaster, label panah
 LW = 0.7
 DASH = (0, (4, 3))
@@ -91,79 +91,99 @@ def label(x, y, text, ha="center"):
             linespacing=1.1, bbox=dict(fc="white", ec="none", pad=0.6))
 
 
-# --- Lajur kiri: sumber dokumen dan bagian Health Data ----------------------
-node("SIMRS", 1.75, 6.97, "SIMRS RSIA mitra\n(CPPT dan dokumen\nringkasan pelayanan)", w=3.1)
-cluster(0.05, 2.95, 3.45, 6.02,
+# --- Baris atas: sumber versi dan putaran perbaikan -------------------------
+node("SRC", 2.12, 8.2, "Simulasi pencatatan prototipe\n(awal: data SIMRS terdeidentifikasi)", w=4.1)
+node("DOC", 13.0, 8.2, "Tenaga kesehatan\nmemperbaiki dokumen", w=2.9)
+
+# --- Lajur kiri: bagian Health Data, hasil, dan masukan luar ----------------
+cluster(0.05, 4.45, 3.45, 7.38,
         "Health Data & Cross-Episode\nReconciliation\n(Muhammad Raihaan Perdana)",
-        tx=1.75, ty=3.72)
-node("HD1", 1.75, 5.2, "Dokumen terdeidentifikasi,\ndisatukan per episode,\ndan berversi", w=3.1)
-node("EXT", 1.75, 1.5, "Dari luar sistem:\nlabel acuan tenaga ahli dan\nskor penilaian kejelasan", w=3.3)
+        tx=1.75, ty=5.08)
+node("HD1", 1.75, 6.42, "Versi tingkat entri\ndan catatan perubahan", w=3.1)
+node("OUT", 1.75, 3.2, "Hasil evaluasi untuk\npertanyaan penelitian\n1 dan 2", w=3.1)
+node("EXT", 1.75, 1.6, "Dari luar sistem:\nlabel acuan tenaga ahli dan\nskor penilaian kejelasan", w=3.3)
 
 # --- Lajur tengah: sistem analisis semantik (penelitian ini) ----------------
-cluster(3.85, 0.92, 11.05, 7.6,
+cluster(3.85, 1.0, 11.05, 7.38,
         "AI/NLP Semantic Claim Intelligence (Danendra Shafi Athallah):\n"
         "sistem analisis semantik (penelitian ini)",
-        tx=7.45, ty=7.2)
-node("M1", 7.6, 6.2, "M1 Penyiapan dan Segmentasi\n(aturan pemecahan kalimat dan LLM)")
-node("M2a", 5.6, 4.65, "M2a Pemeriksa Rule-based*\n(leksikon, pola, dan aturan;\ntanpa LLM)", w=3.2)
-node("M2b", 9.15, 4.65, "M2b Pembentuk Temuan RAG\n(retrieval atas proposisi\nkedua dokumen dan LLM)", w=3.5)
-node("M3", 7.45, 3.05, "M3 Penggabung Union\ndan Deduplikasi", w=2.6)
-node("M4", 7.45, 1.5, "M4 Perangkat Evaluasi\n(ketiga konfigurasi)", w=2.8)
+        tx=7.45, ty=7.0)
+node("M0", 7.45, 6.25, "M0 Pengatur Pemicu", w=2.35)
+node("M1", 7.45, 5.35, "M1 Segmentasi (LLM; mewarisi pengenal entri dan isian)", w=6.3)
+node("M2a", 5.62, 4.04, "M2a Pemeriksa Rule-based\n(aturan eksplisit; tanpa LLM)", w=3.4)
+node("M2b", 9.25, 4.04, "M2b Pembentuk Temuan RAG\n(retrieval dan LLM)", w=3.5)
+node("M4", 5.4, 1.57, "M4 Perangkat Evaluasi\n(ketiga konfigurasi)", w=2.7)
+node("M3", 9.42, 1.57, "M3 Union dan Deduplikasi\n(satu versi per episode)", w=3.15)
 
-# --- Lajur kanan: bagian Claim Review, keterangan, dan hasil ----------------
-cluster(11.45, 2.3, 14.55, 5.0,
+# Temuan mentah: data, bukan modul (sudut tajam)
+TMx, TMy, TMt = 7.45, 2.88, "Temuan mentah: ID, komponen asal,\nevidence locator"
+tw, th = text_size(TMt, FS)
+TMw, TMh = tw + 0.3, th + 0.26
+ax.add_patch(FancyBboxPatch((TMx - TMw / 2, TMy - TMh / 2), TMw, TMh,
+                            boxstyle="square,pad=0", lw=LW, ec="black", fc="white", zorder=3))
+ax.text(TMx, TMy, TMt, ha="center", va="center", fontsize=FS, zorder=4, linespacing=1.15)
+nodes["TM"] = (TMx, TMy, TMw, TMh)
+
+# --- Lajur kanan: bagian Claim Review ---------------------------------------
+cluster(11.45, 3.55, 14.55, 7.38,
         "Claim Review &\nResolution Engineering\n(M. Abizzar Gamadrian)",
-        tx=13.0, ty=4.32)
-node("CR1", 13.0, 3.05, "Konsumen temuan:\nrekonsiliasi, penilaian,\ndan tindak lanjut", w=2.8)
-node("OUT", 13.0, 1.5, "Hasil evaluasi untuk\npertanyaan penelitian\n1 dan 2", w=2.8)
+        tx=13.0, ty=4.2)
+node("CR1", 13.0, 6.0, "Rekonsiliasi\nantarpemeriksaan dan\nantarversi, penilaian,\ndan tindak lanjut", w=2.8)
 
-ax.text(11.5, 7.42, "Keterangan:", ha="left", va="center", fontsize=FS_E)
-ax.plot([11.5, 12.1], [7.08, 7.08], color="black", lw=LW, linestyle=DASH)
-ax.text(12.2, 6.94, "temuan tiap komponen\nyang diukur M4", ha="left", va="center",
-        fontsize=FS_E, linespacing=1.15)
-ax.text(11.5, 5.92, "* dibangun penulis\n"
-                   "  (subbab I.5); pemiliknya\n"
-                   "  dalam pembagian bidang\n"
-                   "  tim belum ditetapkan",
-        ha="left", va="center", fontsize=FS_E, linespacing=1.15)
+# --- Panah: alur sistem berjalan --------------------------------------------
+# Sumber -> versi tingkat entri
+arrow((1.15, N("SRC", "b")[1]), (1.15, N("HD1", "t")[1]))
+label(1.25, 7.6, "entri disimpan", ha="left")
 
-# --- Panah ------------------------------------------------------------------
-arrow(N("SIMRS", "b"), N("HD1", "t"))
+# Versi baru dan catatan perubahan -> Claim Review (lewat atas)
+ytop = 7.6
+poly([(2.75, N("HD1", "t")[1]), (2.75, ytop), (12.35, ytop), (12.35, N("CR1", "t")[1])])
+label(7.45, ytop, "versi baru dan catatan perubahan")
 
-# HD1 -> M1 (berkas per episode)
-xc = 3.65
-poly([N("HD1", "r", 0.2), (xc, N("HD1", "r", 0.2)[1]), (xc, 6.2), N("M1", "l")])
-label(4.5, 6.58, "berkas per\nepisode")
+# Peristiwa versi baru -> M0
+yev = N("M0", "l")[1]
+arrow((N("HD1", "r")[0], yev), N("M0", "l"))
+label(4.95, yev, "peristiwa versi\nbaru dan dokumen\nper entri")
 
-# M1 -> M2a, M1 -> M2b (proposisi)
-arrow((5.9, N("M1", "b")[1]), (5.9, N("M2a", "t")[1]))
-arrow((9.0, N("M1", "b")[1]), (9.0, N("M2b", "t")[1]))
-mid = (N("M1", "b")[1] + N("M2a", "t")[1]) / 2
-label(7.45, mid, "proposisi yang sama")
+# Claim Review -> M0 (permintaan pemeriksaan penuh)
+arrow((N("CR1", "l")[0], yev), N("M0", "r"))
+label(9.85, yev, "permintaan\npemeriksaan penuh\nsebelum diajukan")
 
-# M2a -> M3, M2b -> M3 (temuan)
-arrow((6.6, N("M2a", "b")[1]), (6.6, N("M3", "t")[1]))
-arrow((8.3, N("M2b", "b")[1]), (8.3, N("M3", "t")[1]))
-mid = (N("M2a", "b")[1] + N("M3", "t")[1]) / 2
-label(7.45, mid, "temuan")
+# M0 -> M1
+arrow(N("M0", "b"), N("M1", "t"))
+label(7.6, (N("M0", "b")[1] + N("M1", "t")[1]) / 2, "pemicu", ha="left")
 
-# M3 -> M4 (konfigurasi kombinasi)
-arrow(N("M3", "b"), N("M4", "t"))
-label(7.45, (N("M3", "b")[1] + N("M4", "t")[1]) / 2, "temuan kombinasi")
+# M1 -> M2a, M2b
+arrow((5.95, N("M1", "b")[1]), (5.95, N("M2a", "t")[1]))
+arrow((8.95, N("M1", "b")[1]), (8.95, N("M2b", "t")[1]))
+label(7.45, (N("M1", "b")[1] + N("M2a", "t")[1]) / 2, "proposisi dan\npengenal")
 
-# M2a -> M4 dan M2b -> M4 (putus-putus: temuan tiap komponen)
-poly([(4.5, N("M2a", "b")[1]), (4.5, N("M4", "l", 0.2)[1]), N("M4", "l", 0.2)], dashed=True)
-poly([(10.4, N("M2b", "b")[1]), (10.4, N("M4", "r", 0.2)[1]), N("M4", "r", 0.2)], dashed=True)
-label(5.3, 2.3, "temuan\nrule-based")
-label(9.55, 2.28, "temuan AI/NLP\nberbasis RAG")
+# M2a, M2b -> temuan mentah
+arrow((6.6, N("M2a", "b")[1]), (6.6, N("TM", "t")[1]))
+arrow((8.3, N("M2b", "b")[1]), (8.3, N("TM", "t")[1]))
 
-# M3 -> CR1 (temuan unik)
-arrow(N("M3", "r"), N("CR1", "l"))
-label(9.65, 3.27, "temuan unik")
+# Temuan mentah -> Claim Review
+xr = 11.25
+ycr = N("CR1", "l", -0.45)[1]
+poly([N("TM", "r"), (xr, TMy), (xr, ycr), N("CR1", "l", -0.45)])
+label(10.25, TMy, "temuan\nmentah")
+
+# Tindak lanjut -> tenaga kesehatan -> simulasi pencatatan
+arrow((13.65, N("CR1", "t")[1]), (13.65, N("DOC", "b")[1]))
+label(14.1, 7.6, "tindak\nlanjut")
+arrow(N("DOC", "l"), N("SRC", "r"))
+label(7.45, 8.2, "perbaikan dokumen")
+
+# --- Panah: konfigurasi evaluasi pada satu versi per episode ----------------
+arrow((8.6, N("TM", "b")[1]), (8.6, N("M3", "t")[1]))
+arrow((6.3, N("TM", "b")[1]), (6.3, N("M4", "t")[1]), dashed=True)
+label(6.2, (N("TM", "b")[1] + N("M4", "t")[1]) / 2, "temuan tiap komponen", ha="right")
+arrow(N("M3", "l"), N("M4", "r"))
+label((N("M3", "l")[0] + N("M4", "r")[0]) / 2, 1.57, "temuan\nkombinasi")
 
 # Dari luar sistem -> M4 -> hasil evaluasi
-arrow(N("EXT", "r", -0.2), N("M4", "l", -0.2))
-arrow(N("M4", "r", -0.2), N("OUT", "l", -0.2))
+arrow((N("EXT", "r")[0], 1.42), (N("M4", "l")[0], 1.42))
+poly([(N("M4", "l")[0], 1.77), (3.65, 1.77), (3.65, 3.2), N("OUT", "r")])
 
 out = Path(sys.argv[1])
 fig.savefig(out, dpi=400, facecolor="white")

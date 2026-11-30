@@ -33,7 +33,7 @@ TASKS = [
     ("T1", "Penyiapan data dan\nkontrak antarblok", 1, 3, "dua"),
     ("T2", "Pembangunan M1", 3, 5, "dev"),
     ("T3", "Pembangunan M2a dan M2b", 5, 10, "dev"),
-    ("T4", "Pembangunan M3 dan M4", 10, 11, "dev"),
+    ("T4", "Pembangunan M0,\nM3, dan M4", 10, 11, "dev"),
     ("T5", "Pelabelan oleh tenaga ahli", 6, 12, "uji"),
     ("T6", "Pengujian deteksi", 13, 15, "uji"),
     ("T7", "Penilaian kejelasan dan\npenyusunan jawaban", 15, 20, "uji"),
