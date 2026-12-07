@@ -1,6 +1,8 @@
 # Bab III — Analisis Masalah dan Rancangan Solusi
 
-> **Status:** `SIAP DITINJAU`. Berkas ini memuat subbab III.1 dan III.2 versi padat (batas 3 halaman, diukur pada render Microsoft Word) dan mengacu pada Bab I resmi yang memuat dua pertanyaan penelitian (`modular/TA1 bab 1.docx`). Revisi 27 November 2026 menyesuaikan batas antarbidang dengan usulan anggota tim *Claim Review* (pemicu pemeriksaan M0, temuan mentah, *evidence locator*, definisi temuan yang sama, putaran perbaikan pada Gambar III.1); rinciannya ada di `bab3/Laporan_Audit_Revisi_Bab_III.md`. Versi lengkap sebelum pemadatan ada di `bab3/arsip/Bab_III_Draft_lengkap.md`. Gambar III.1 dirender dari `tools/render_gambar_III_1.py` ke `bab3/gambar/gambar-III-1.png`; blok Mermaid di bawah adalah sumber diagram yang setara. Daftar pustaka: `bab2/Daftar_Pustaka.md`.
+> **Status:** `DRAF` · `MENUNGGU KONFIRMASI PEMBIMBING`. Revisi 7 Desember 2026 menerapkan penyempitan cakupan (`bab1/Usulan_Penyempitan_Cakupan.md`): III.1 memakai data klaim *pending* Mei 2026 dan definisi dukungan CPPT terhadap diagnosis dan tindakan; Gambar III.1 diberi titik masalah baru dan catatan data agregat; M3 tidak lagi dikunci pada *union* di teks pembuka (*union* tetap pilihan awal P3); Tabel III.1 mendapat P4 (cakupan aturan *rule-based*); kontrak keluaran memuat butir yang dipersoalkan. M1 tetap berbasis LLM sampai contoh ekspor SIMRS diterima. Berkas ini memuat subbab III.1 dan III.2 versi padat (batas 3 halaman, diukur pada render Microsoft Word) dan mengacu pada Bab I resmi yang memuat dua pertanyaan penelitian (`modular/TA1 bab 1.docx`). Revisi 1 Desember 2026 menindaklanjuti bimbingan 30 November 2026: III.1 kini memuat gambar masalah (Gambar III.1, diagram aktivitas alur dokumen menuju klaim menurut regulasi beserta titik masalahnya) dan definisi kategori ketidaksesuaian; persoalan rancangan dipindah ke III.2.1; persoalan pemicu (P1 lama) dihapus karena merupakan pilihan implementasi; uraian M0 dan kontrak antarbagian diabstraksikan; diagram blok diganti diagram aktivitas berlajur (Gambar III.2). Rincian dan sumber tiap perubahan ada di `bab3/Laporan_Audit_Revisi_Bab_III.md`. Versi sebelum revisi ini: `bab3/arsip/Bab_III_Draft_sebelum_bimbingan_30Nov.md`; versi lengkap sebelum pemadatan: `bab3/arsip/Bab_III_Draft_lengkap.md`. Gambar dirender dari `tools/render_gambar_III_1.py` dan `tools/render_gambar_III_2.py` (primitif notasi di `tools/uml_activity.py`). Daftar pustaka: `bab2/Daftar_Pustaka.md`.
+>
+> **Keputusan terbuka:** (1) penyempitan cakupan telah diterapkan dan menunggu konfirmasi pembimbing; definisi temuan yang sama per butir menunggu persetujuan Abizzar; (2) diagram aktivitas bersama capstone dengan Raihaan dan Abizzar (masukan Bu Latifa). Gambar III.2 memuat lajur bagian anggota lain dan perlu dicocokkan dengan Bab III mereka.
 
 ---
 
@@ -10,83 +12,39 @@
 
 ## III.1 Analisis Masalah
 
-Resume medis menjadi sumber data pengodean klaim, tetapi ketentuan verifikasi klaim dan pengkajian rekam medis pada subbab I.1 dan II.1 tidak menyebut pemeriksaan kesesuaian isinya dengan catatan perkembangan pasien terintegrasi (CPPT). Di rumah sakit ibu dan anak (RSIA) yang menjadi mitra capstone, pemeriksaan kesiapan dokumen klaim masih manual menurut keterangan pimpinan, sedangkan unit, tahap, dan penanggung jawabnya belum dikonfirmasi. Kondisi yang diharapkan adalah ketidaksesuaian CPPT dan resume medis dalam satu episode rawat inap atau rawat jalan teridentifikasi sebelum pengajuan klaim sebagai temuan berisi kategori, alasan, rujukan, dan lokasi bukti. Temuan menjadi bahan peninjauan, bukan keputusan klinis atau pengodean otomatis (subbab I.4).
+Gambar III.1 menunjukkan alur dokumen rawat inap menuju klaim menurut regulasi. Resume medis yang dibuat DPJP saat pasien pulang menjadi sumber pengodean, lalu verifikator BPJS Kesehatan memeriksa kelengkapan berkas klaim serta kesesuaian diagnosis dan tindakan pada resume medis dengan ICD-10 dan ICD-9-CM (Kementerian Kesehatan Republik Indonesia, 2021, hlm. 8–9). Ketentuan verifikasi klaim dan pengkajian rekam medis tidak menyebut pemeriksaan kesesuaian resume medis dengan catatan perkembangan pasien terintegrasi (CPPT) sebelum klaim diajukan, sedangkan pengkajian rekam medis dilakukan berkala atas sampel (subbab I.1 dan II.1).
 
-Dietrich dan Stubbert (2026, hlm. 96–98, 100) memeriksa kesalahan sisipan dalam satu catatan pemulangan dan menyebut konsistensi lintas dokumen sebagai arah lanjutan, sedangkan Zeba dkk. (2026, hlm. 1–4, 15) memeriksa ringkasan buatan model bahasa besar (LLM) dengan putusan biner yang tidak membedakan jenis ketidaksesuaian. Data keduanya berbahasa Inggris. Ijadi Maghsoodi dkk. (2026, hlm. 1, 9) menilai rancangan hibrida paling kredibel pada tugas yang terikat aturan, sensitif terhadap audit, dan bergantung pada alur kerja, tetapi menyebut basis empirisnya terbatas. Di antara sumber pada subbab II.1–II.4 dan ketiga karya itu, belum ada yang menguji kesesuaian CPPT terhadap resume medis pada teks klinis berbahasa Indonesia ataupun membandingkan pemeriksaan *rule-based*, AI/NLP berbasis *retrieval-augmented generation* (RAG), dan kombinasinya pada data dan label acuan yang sama.
+![Gambar III.1](gambar/gambar-III-1.png){width=14.0}
+
+Gambar III.1. Alur dokumen rawat inap menuju klaim menurut regulasi (diolah dari Kementerian Kesehatan Republik Indonesia, 2021, 2022b, 2024, dan data klaim *pending* Mei 2026)
+
+Di rumah sakit ibu dan anak (RSIA) yang menjadi mitra capstone, pemeriksaan kesiapan klaim masih manual menurut pimpinan, tetapi unit dan tahapnya belum dikonfirmasi sehingga Gambar III.1 mengikuti regulasi dan menyederhanakan alur klaim tertunda. Pada Mei 2026, seluruh 18 klaim rawat inap yang tertunda di RSIA tersebut ditandai verifikator sebagai kode diagnosis atau prosedur yang tidak tepat; pada empat klaim, misalnya, verifikator meminta bukti pemberian cairan untuk diagnosis dehidrasi. Yang diharapkan adalah diagnosis dan tindakan pada resume medis yang tidak didukung CPPT dalam episode yang sama teridentifikasi sebelum pengodean; dasar yang dicatat dengan istilah lain atau pada waktu berbeda tetap dihitung sebagai dukungan (subbab I.1 dan I.2).
+
+Dietrich dan Stubbert (2026, hlm. 96–98, 100) memeriksa satu catatan pemulangan, sedangkan Zeba dkk. (2026, hlm. 1–4, 15) menilai ringkasan buatan model bahasa besar (LLM); data keduanya berbahasa Inggris. Rancangan hibrida dinilai paling kredibel untuk tugas yang terikat aturan, tetapi basis empirisnya terbatas (Ijadi Maghsoodi dkk., 2026, hlm. 1, 9). Pembandingan pemeriksaan *rule-based*, AI/NLP berbasis *retrieval-augmented generation* (RAG), dan kombinasinya untuk memeriksa dukungan CPPT terhadap diagnosis dan tindakan pada resume medis berbahasa Indonesia belum ada (subbab II.1–II.4).
 
 ## III.2 Gambaran Umum Solusi
 
-Solusi yang diusulkan adalah sistem analisis semantik dengan enam modul untuk membentuk temuan ketidaksesuaian antara CPPT dan resume medis dalam satu episode. M0 menjalankan pemeriksaan saat ada versi baru atau permintaan; M1 memecah kedua dokumen menjadi proposisi yang mewarisi pengenal entri, isian, dan posisi asalnya; M2a membentuk temuan dengan aturan tanpa LLM, sedangkan M2b dengan RAG. Pada evaluasi atas satu versi dokumen per episode, M3 menyatukan (*union*) lalu mendeduplikasi temuan keduanya, dan M4 mengukur ketiga konfigurasi.
+Solusinya adalah sistem analisis semantik dengan enam modul. M0 memulai pemeriksaan ketika dokumen dibuat atau berubah, atau ketika pemeriksaan penuh diminta sebelum klaim diajukan. M1 memecah kedua dokumen menjadi proposisi yang tetap menunjuk entri dan isian asalnya. M2a membentuk temuan dengan aturan tanpa LLM, sedangkan M2b membentuk temuan dengan RAG. Untuk evaluasi di luar alur pemeriksaan, M3 menggabungkan temuan keduanya per butir diagnosis atau tindakan pada satu versi dokumen per episode, dan M4 mengukur ketiga konfigurasi.
 
 ### III.2.1 Alternatif Solusi dan Pemilihannya
 
-Tabel III.1. Keputusan rancangan teknis, alternatif, dan pilihan sementara
+Tabel III.1 memuat empat persoalan rancangan beserta pilihan awalnya, yang dapat berubah setelah prototipe diuji.
 
-| Keputusan rancangan | Alternatif | Pilihan sementara, alasan, dan *trade-off* |
+Tabel III.1. Persoalan rancangan, alternatif solusi, dan pilihan awal
+
+| Persoalan | Alternatif dan pilihan awal | Alasan dan batas |
 | --- | --- | --- |
-| Pemicu pemeriksaan (M0) | Semua pemeriksaan tiap entri; sekali per episode; bertingkat | Bertingkat: *rule-based* tiap entri disimpan; AI/NLP pada bagian terdampak (entri atau isian yang berubah terhadap seluruh dokumen pasangannya) saat resume medis dibuat atau diubah atau atas permintaan pengguna, serta penuh sekali sebelum episode ditandai siap diajukan. AI/NLP tiap entri mahal dan memunculkan temuan berulang; pemeriksaan sekali per episode menunda temuan. |
-| Satuan pembanding (M1) | Dokumen utuh; bagian SOAP; proposisi atomik | Proposisi atomik. Dokumen utuh tidak menunjuk entri bukti; bagian SOAP dapat memuat beberapa pernyataan. Proposisi dinilai satu per satu (Zeba dkk., 2026, hlm. 2, 4), tetapi segmentasi dapat keliru. |
-| Pembentukan temuan (M2a, M2b) | LLM tanpa *retrieval*; RAG; RAG dengan graf pengetahuan | RAG atas proposisi kedua dokumen. *Retrieval* dapat diamati dan rujukan asli cepat ditemukan (Gao, Xiong, dkk., 2023, hlm. 14). RAG tidak menghilangkan halusinasi, dan perbandingannya dengan LLM tanpa *retrieval* di luar lingkup (subbab I.4). Graf pengetahuan memerlukan pengetahuan pakar (Murali dkk., 2023, hlm. 1). |
-| Penggabungan temuan (M3) | *Union*; irisan (*intersection*); pemungutan suara berbobot (*weighted voting*) | *Union* dengan deduplikasi. Irisan membuang temuan yang hanya dihasilkan satu komponen; pemungutan suara berbobot memerlukan kalibrasi pada data berlabel. *Recall* tidak lebih rendah daripada komponen terbaik selama deduplikasi tidak menggabungkan dua temuan berbeda, tetapi *precision* dapat turun. |
+| P1. Bukti temuan perlu dapat ditunjuk sampai entri dan isian. | (a) dokumen utuh, (b) bagian SOAP, atau (c) proposisi atomik. Pilihan awal: (c) pada M1. | (a) tidak menunjuk entri bukti dan (b) memuat beberapa pernyataan. Proposisi dinilai satu per satu (Zeba dkk., 2026, hlm. 2, 4). Batas: segmentasi dapat keliru. |
+| P2. Temuan AI/NLP perlu berdasar kedua dokumen dengan rujukan terlacak. | (a) LLM tanpa *retrieval*, (b) RAG, atau (c) RAG dengan graf pengetahuan. Pilihan awal: (b) atas proposisi pada M2b. | *Retrieval* dapat diamati dan rujukannya cepat ditemukan (Gao, Xiong, dkk., 2023, hlm. 14), sedangkan (c) perlu pengetahuan pakar (Murali dkk., 2023, hlm. 1). Batas: halusinasi tetap mungkin. |
+| P3. Penggabungan tidak boleh membuang temuan satu komponen. | (a) *union*, (b) irisan, atau (c) pemungutan suara berbobot. Pilihan awal: (a) lalu deduplikasi pada M3. | (a) menjaga *recall* komponen terbaik bila deduplikasi tepat, (b) membuang temuan satu komponen, dan (c) perlu kalibrasi berlabel. Batas: *precision* dapat turun. |
+| P4. Aturan *rule-based* memerlukan kriteria dukungan per diagnosis atau tindakan. | (a) semua diagnosis dan tindakan, (b) yang paling sering muncul pada data pengembangan, atau (c) yang ada pada data klaim *pending*. Pilihan awal: (b) pada M2a. | (a) perlu kriteria untuk setiap penyakit dan (c) terlalu sedikit untuk evaluasi; kriteria (b) disepakati tenaga ahli. Batas: butir di luar daftar hanya diperiksa M2b. |
 
-### III.2.2 Modul, Diagram Blok Capstone, dan Kontrak Antarblok
+### III.2.2 Alur Sistem dan Kontrak Antarbagian
 
-Gambar III.1 menaruh keenam modul di antara bagian *Health Data & Cross-Episode Reconciliation* (data dan versi dokumen) dan *Claim Review & Resolution Engineering* (rekonsiliasi dan tindak lanjut temuan). Bagian *Claim Review* menerima temuan mentah M2a dan M2b, bukan keluaran M3, karena rekonsiliasi antarpemeriksaan dan antarversi dikerjakan di sana (subbab I.4). Karena M1 dipakai bersama, konfigurasi *rule-based* ikut memakai LLM saat segmentasi, sehingga pertanyaan penelitian 1 membandingkan konfigurasi pada proposisi yang sama, bukan sistem tanpa dan dengan LLM ataupun tiap teknik. M2a dibangun penulis (subbab I.5).
+Gambar III.2 adalah diagram aktivitas UML dengan satu lajur untuk tenaga kesehatan dan setiap bagian capstone. Setelah tenaga kesehatan mencatat atau memperbaiki dokumen, bagian *Health Data & Cross-Episode Reconciliation* (Muhammad Raihaan Perdana) menyimpan versinya dan M0–M2b membentuk temuan mentah. Bagian *Claim Review & Resolution Engineering* (M. Abizzar Gamadrian) merekonsiliasi temuan antarpemeriksaan dan antarversi, lalu menyusun rekomendasi tindak lanjut untuk ditinjau tenaga kesehatan.
 
-Kontrak masukan adalah entri CPPT dan resume medis terdeidentifikasi berpengenal pasien, episode, dokumen, entri, revisi, dan isian; cap waktu pengajuan klaim; serta kode kelompok ibu–bayi terverifikasi. Kontrak keluaran adalah penanda selesai (ID pemeriksaan, versi dokumen, dan jumlah temuan, boleh nol) dan temuan mentah yang disimpan tanpa diubah di layanan *Health Data*: ID temuan dan pemeriksaan, waktu dibuat, versi aturan atau model, kategori, kriteria taksonomi, objek informasi, aturan atau rujukan, alasan, komponen asal, dan *evidence locator* per lokasi bukti (pengenal, peran, serta posisi dan kutipan persis bila isian tidak kosong). Dalam satu pemeriksaan, dua temuan sama bila kategori, kriteria taksonomi, dan objek informasi sama serta lokasi buktinya beririsan pada isian dan revisi yang sama.
+![Gambar III.2](gambar/gambar-III-2.png){width=14.0}
 
-```mermaid
-flowchart TB
-  SRC["Simulasi pencatatan prototipe<br/>(awal: data SIMRS terdeidentifikasi)"]
-  DOC["Tenaga kesehatan<br/>memperbaiki dokumen"]
-  subgraph HD["Health Data & Cross-Episode Reconciliation (Muhammad Raihaan Perdana)"]
-    HD1["Versi tingkat entri<br/>dan catatan perubahan"]
-  end
-  subgraph AS["AI/NLP Semantic Claim Intelligence (Danendra Shafi Athallah): sistem analisis semantik (penelitian ini)"]
-    M0["M0 Pengatur Pemicu"]
-    M1["M1 Segmentasi (LLM; mewarisi pengenal entri dan isian)"]
-    M2a["M2a Pemeriksa Rule-based<br/>(aturan eksplisit; tanpa LLM)"]
-    M2b["M2b Pembentuk Temuan RAG<br/>(retrieval dan LLM)"]
-    TM[/"Temuan mentah: ID, komponen asal,<br/>evidence locator"/]
-    M3["M3 Union dan Deduplikasi<br/>(satu versi per episode)"]
-    M4["M4 Perangkat Evaluasi<br/>(ketiga konfigurasi)"]
-  end
-  subgraph CR["Claim Review & Resolution Engineering (M. Abizzar Gamadrian)"]
-    CR1["Rekonsiliasi antarpemeriksaan<br/>dan antarversi, penilaian,<br/>dan tindak lanjut"]
-  end
-  EXT["Dari luar sistem:<br/>label acuan tenaga ahli dan<br/>skor penilaian kejelasan"]
-  OUT["Hasil evaluasi untuk<br/>pertanyaan penelitian 1 dan 2"]
-  SRC -- "entri disimpan" --> HD1
-  HD1 -- "peristiwa versi baru dan dokumen per entri" --> M0
-  HD1 -- "versi baru dan catatan perubahan" --> CR1
-  M0 -- "pemicu" --> M1
-  M1 -- "proposisi dan pengenal" --> M2a
-  M1 -- "proposisi dan pengenal" --> M2b
-  M2a --> TM
-  M2b --> TM
-  TM -- "temuan mentah" --> CR1
-  CR1 -- "permintaan pemeriksaan penuh sebelum diajukan" --> M0
-  CR1 -- "tindak lanjut" --> DOC
-  DOC -- "perbaikan dokumen" --> SRC
-  TM --> M3
-  TM -. "temuan tiap komponen" .-> M4
-  M3 -- "temuan kombinasi" --> M4
-  EXT --> M4
-  M4 --> OUT
-```
+Gambar III.2. Diagram aktivitas capstone dan modul penelitian ini
 
-Gambar III.1. Diagram blok capstone dan penanggung jawab tiap bagian
-
-### III.2.3 Langkah Pengembangan dan Kakas
-
-Tabel III.2 merinci pembangunan pemeriksaan (subbab I.5) pada data pengembangan. Kakasnya Python, pustaka NLP, *embedding*, penyimpanan vektor, dan statistik, serta sistem kendali versi. Sebelum langkah 2, LLM lokal atau *cloud* dipilih menurut izin RSIA mitra capstone, risiko identifikasi ulang (subbab II.5.3), dan biaya.
-
-Tabel III.2. Langkah pengembangan dan keluarannya
-
-| Langkah | Aktivitas teknis | Keluaran |
-| --- | --- | --- |
-| 1. Definisi dan kontrak | Menyepakati format versi, perubahan, pengenal, dan konvensi posisi (dengan bagian *Health Data*) serta isi temuan mentah dan kriteria kesamaan temuan (dengan bagian *Claim Review*); menetapkan definisi operasional kategori, termasuk *omission*, sebelum pelabelan | Kontrak antarblok dan definisi kategori |
-| 2. Modul M1 | Menyusun pengurai entri, pemilihan versi, aturan pemecahan kalimat, dan *prompt* pemecah proposisi yang mewarisi pengenal dan posisi | Proposisi berpengenal |
-| 3. Modul M2a dan M2b | Menyusun aturan M2a serta *retrieval* dan *prompt* M2b dengan kutipan bukti wajib; perbaikan dinilai informal oleh penulis (rentan bias, angka tidak dilaporkan) | Temuan mentah |
-| 4. Modul M0, M3, dan M4 | Membangun pengatur pemicu, penggabung, dan perangkat evaluasi; menguji integrasi dengan peristiwa versi dan temuan ganda buatan | M0, M3, dan M4 teruji |
-| 5. Pembekuan | Membekukan konfigurasi M1–M4 sebelum data uji dipakai (subbab IV.1) | Catatan konfigurasi berversi |
+Masukan bagian penelitian ini adalah CPPT dan resume medis terdeidentifikasi per episode beserta pengenal entri, isian, dan revisinya. Keluarannya adalah temuan mentah berisi butir diagnosis atau tindakan yang dipersoalkan, jenis ketidaksesuaian, alasan, rujukan, komponen asal, dan lokasi bukti untuk ditinjau, bukan keputusan klinis atau pengodean otomatis (subbab I.4); kriteria temuan ganda mengikuti subbab I.5. M1 berbasis LLM dipakai bersama sehingga pertanyaan penelitian 1 membandingkan konfigurasi pada proposisi yang sama, bukan sistem tanpa dan dengan LLM. M2a dibangun penulis; perbaikan M2a dan M2b melalui pemeriksaan informal penulis rentan bias (subbab IV.1).

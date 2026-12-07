@@ -12,8 +12,12 @@ Nomor halaman daftar isi/gambar/tabel diisi lewat dua tahap: docx dibuat,
 dirender ke PDF dengan LibreOffice, lalu nomor halaman dibaca dari PDF.
 
 Pemakaian:
-    python tools/build_bab34_docx.py 3 --figure bab3/gambar/gambar-III-1.png --figure-width 14.6
+    python tools/build_bab34_docx.py 3 --renderer word
     python tools/build_bab34_docx.py 4
+
+Gambar ditulis di naskah sebagai baris `![Gambar III.1](gambar/gambar-III-1.png){width=14.6}`
+(path relatif terhadap berkas naskah, lebar dalam cm). Blok ```mermaid lama tetap
+didukung dan memakai --figure serta --figure-width.
 """
 import argparse
 import copy
@@ -44,8 +48,8 @@ CHAPTERS = {
 
 # Lebar kolom (dxa, total 8325) dan ukuran huruf (half-point) per tabel.
 TABLE_LAYOUT = {
-    "III.1": ([1350, 1650, 5325], 18),
-    "III.2": ([1350, 5275, 1700], 18),
+    "III.1": ([2000, 2600, 3725], 18),  # 9 pt, sama dengan tabel Bab IV (7 Des 2026)
+    "III.2": ([1500, 5075, 1750], 24),
     "III.3": ([2100, 6225], 20),
     "IV.1": ([1300, 1200, 2925, 1500, 1400], 18),
     "IV.2": ([500, 1550, 820, 1450, 1450, 2555], 18),
@@ -57,6 +61,9 @@ BIB_KEYS = {
         "Dietrich, N., & Stubbert, B. (2026)",
         "Gao, Y., Xiong, Y.",
         "Ijadi Maghsoodi, A.",
+        "Kementerian Kesehatan Republik Indonesia. (2021)",
+        "Kementerian Kesehatan Republik Indonesia. (2022b)",
+        "Kementerian Kesehatan Republik Indonesia. (2024)",
         "Murali, L.",
         "Zeba, M.",
     ],
@@ -173,6 +180,13 @@ def parse_md(path):
             blocks.append(("h2" if len(m.group(1)) == 2 else "h3", m.group(2), m.group(3)))
             i += 1
             continue
+        m = re.match(r"^!\[[^\]]*\]\(([^)]+)\)(?:\{width=([\d.]+)\})?$", l)
+        if m:
+            # Gambar Markdown; path relatif terhadap berkas naskah, lebar (cm) opsional.
+            blocks.append(("figure", None, (path.parent / m.group(1),
+                                            float(m.group(2)) if m.group(2) else None)))
+            i += 1
+            continue
         if l.startswith("```"):
             j = i + 1
             while not lines[j].startswith("```"):
@@ -188,6 +202,14 @@ def parse_md(path):
                     rows.append(cells)
                 i += 1
             blocks.append(("table", None, rows))
+            continue
+        if re.match(r"^P\d+\. ", l):
+            items = []
+            while i < len(lines) and re.match(r"^P\d+\. ", lines[i]):
+                lab, rest = lines[i].strip().split(" ", 1)
+                items.append((lab, rest))
+                i += 1
+            blocks.append(("plist", None, items))
             continue
         m = re.match(r"^(\d+)\. (.+)$", l)
         if m:
@@ -377,17 +399,29 @@ def build(chap, figure, pages=None, fig_width=13.5):
             tabs.append(val)
         elif kind == "table":
             widths, size = TABLE_LAYOUT[pending_table]
+            # Baris tabel Bab III pendek sehingga tidak dipotong halaman; baris Bab IV boleh.
             put(build_table(val, tblpr_tpl, widths, size,
-                            allow_split=pending_table.startswith("IV.")))
+                            allow_split=not pending_table.startswith("III.")))
             pending_table = None
         elif kind == "ol":
             for item in val:
                 put(para(ppr(num=list_num, spacing=(60, 60, None),
                              ind={"w:left": 720, "w:hanging": 360}, jc="both"),
                          inline_runs(item)))
+        elif kind == "plist":
+            # Daftar persoalan berlabel P1, P2, ... dengan inden gantung.
+            for lab, item in val:
+                tab = make_el("w:r")
+                tab.append(make_el("w:tab"))
+                put(para(ppr(spacing=(60, 60, None),
+                             ind={"w:left": 567, "w:hanging": 567}, jc="both"),
+                         [run(lab), tab] + inline_runs(item)))
         elif kind == "figure":
+            # val: (path, lebar) dari ![..](..){width=..}; None untuk blok ```mermaid,
+            # yang memakai --figure dan --figure-width.
+            fpath, fwidth = val if val else (figure, None)
             tmp = doc.add_paragraph()
-            tmp.add_run().add_picture(str(figure), width=Cm(fig_width))
+            tmp.add_run().add_picture(str(fpath), width=Cm(fwidth or fig_width))
             r_el = tmp._p.find(qn("w:r"))
             body.remove(tmp._p)
             put(para(fimg_ppr, [r_el]))

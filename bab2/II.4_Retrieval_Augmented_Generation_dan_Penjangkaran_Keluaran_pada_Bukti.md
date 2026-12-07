@@ -6,11 +6,11 @@ Lewis dkk. (2020) memperkenalkan retrieval-augmented generation (RAG), yaitu pen
 
 Gao, Xiong, dkk. (2023) menjelaskan proses dasar RAG yang disebut Naive RAG dalam tiga tahap. Tahap pertama adalah pengindeksan, yaitu memecah dokumen menjadi potongan, mengubahnya menjadi vektor, dan menyimpannya dalam basis data vektor. Tahap kedua adalah pengambilan sejumlah potongan yang paling mirip secara semantik dengan pertanyaan. Tahap ketiga adalah pembangkitan jawaban oleh LLM berdasarkan pertanyaan dan potongan yang diambil.
 
-Selain Naive RAG, Gao, Xiong, dkk. membahas Advanced RAG dan Modular RAG. Kedua pendekatan tersebut menambahkan atau menyusun ulang modul dalam proses RAG, termasuk mekanisme untuk memperbaiki pencarian dan pengambilan informasi. Perbedaan tersebut menunjukkan bahwa RAG tidak hanya merujuk pada satu susunan proses, tetapi dapat dikembangkan dengan penambahan modul pada tahapan retrieval maupun generation. Alur dasar RAG ditunjukkan pada Gambar II.4.
+Selain Naive RAG, Gao, Xiong, dkk. membahas Advanced RAG dan Modular RAG. Kedua pendekatan tersebut menambahkan atau menyusun ulang modul dalam proses RAG, termasuk mekanisme untuk memperbaiki pencarian dan pengambilan informasi. Perbedaan tersebut menunjukkan bahwa RAG tidak hanya merujuk pada satu susunan proses, tetapi dapat dikembangkan dengan penambahan modul pada tahapan retrieval maupun generation. Alur dasar RAG ditunjukkan pada Gambar II.3.
 
-![Gambar II.4](gambar/gambar-II-4.png)
+![Gambar II.3](gambar/gambar-II-3.png)
 
-Gambar II.4. Alur dasar RAG (diolah dari Gao, Xiong, dkk., 2023, hlm. 3)
+Gambar II.3. Alur dasar RAG (diolah dari Gao, Xiong, dkk., 2023, hlm. 3)
 
 ### II.4.2 Penerapan Retrieval dan Penjangkaran Bukti pada Informasi Klinis
 

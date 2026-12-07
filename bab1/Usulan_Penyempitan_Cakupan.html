@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usulan Penyempitan Cakupan</title>
+<meta name="claude:search" content="Memo usulan berbahasa Indonesia yang mengusulkan penyempitan cakupan sebuah proposal tugas akhir tentang pemeriksaan dokumen klinis sebelum klaim diajukan. Pembaca menelusuri dasar data, tiga opsi, draf rumusan baru per bab, dampak lintas proposal, tabel keputusan yang diminta, serta status penerapannya pada naskah. Tampilannya seperti memo kantor perencanaan: dasar abu batu, tabel bergaris rapi, dan grafik unit berwarna bata. Disebut juga memo keputusan, proposal revisi, atau dokumen pembahasan rapat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision memo for a team and two supervisors, calm and exact
+   IDEA a planning-office memo: ruled tables, verdict in the margin, nothing decorative
+   PICTURE unit chart of the 49 pending claims grouped by verifier label, inpatient in brick, the empty row for contradiction and temporal mismatch
+   COLOUR stone ground, white panels, black ink, brick for the focus and open decisions; night #171513
+   TYPE Schibsted Grotesk 800 for titles, 400/500 for text
+   LAYOUT laptop: title across the top, then chart (wide) beside the proposal panel; phone: title, chart, panel, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5b5650,#a9a29a);--rule:light-dark(#cdc8c1,#3b3632);--brick:light-dark(#c8371e,#ef6a4f);--brickbg:light-dark(#f7e2dc,#3a201a);--rj:light-dark(#8c867f,#6f6962)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header.wrap{padding-top:clamp(28px,4vw,56px)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;letter-spacing:-.01em;font-weight:800;margin:0 0 18px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:700;margin:34px 0 12px}
+h4{font-size:16px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 14px;max-width:72ch}
+em{font-style:italic}
+code{font-size:.88em;background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+a{color:inherit;text-decoration-color:var(--brick);text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{display:inline-block;font-size:13px;font-weight:700;line-height:1;padding:6px 9px;border:1.5px solid currentColor;border-radius:3px;white-space:nowrap}
+.chip.hot{color:var(--brick)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:6px 28px;font-size:14px;color:var(--mute);margin:0 0 14px}
+.meta b{color:var(--ink);font-weight:500}
+.notice{font-size:14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:0;max-width:none;color:var(--mute)}
+.lead{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;margin:24px auto 0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:clamp(18px,2.4vw,28px)}
+.card h2{font-size:22px;margin-bottom:6px}
+.sub{font-size:14px;color:var(--mute);margin:0 0 18px}
+.urow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3ch;gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--rule)}
+.urow:first-of-type{border-top:0}
+.ulab{font-size:14px;line-height:1.4}
+.ulab b{display:block;font-size:15px}
+.ulab small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.usq{display:flex;flex-wrap:wrap;gap:4px;padding-top:2px}
+.usq i{width:16px;height:16px;border-radius:2px;background:var(--rj)}
+.ri .usq i{background:var(--brick)}
+.zero .usq{border:1.5px dashed var(--rule);height:20px;border-radius:2px}
+.unum{font-weight:800;font-size:20px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.ri .unum,.zero .unum{color:var(--brick)}
+.value{margin-top:18px;padding-top:14px;border-top:2px solid var(--ink)}
+.value h4{font-size:14px;margin-bottom:8px}
+.bar{display:flex;height:26px;border-radius:2px;overflow:hidden}
+.bar span{display:block}
+.bar .a{background:var(--brick)}
+.bar .b{background:var(--rj)}
+.barlab{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-top:6px;color:var(--mute)}
+.barlab b{color:var(--brick);font-size:15px}
+.ask{display:flex;flex-direction:column;gap:16px}
+.ask .big{font-size:19px;line-height:1.45;font-weight:500;margin:0}
+.ask .big strong{color:var(--brick);font-weight:700}
+.tally{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;align-items:baseline;margin:0}
+.tally dt{font-weight:800;font-size:22px;text-align:right;font-variant-numeric:tabular-nums}
+.tally dd{margin:0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border-radius:3px;align-self:flex-start}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+nav.toc{margin-top:28px;background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.toc a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+nav.toc a:hover{border-bottom-color:var(--brick)}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+section{padding:clamp(30px,4vw,52px) 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+ul,ol{margin:0 0 14px;padding-left:1.3em;max-width:74ch}
+li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:15px;line-height:1.45;margin:0 0 16px}
+caption{text-align:left;font-size:14px;color:var(--mute);padding-bottom:8px}
+th{text-align:left;font-weight:700;font-size:14px;border-bottom:2px solid var(--ink);padding:10px 12px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:10px 12px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+th.n{text-align:right}
+td.nw{white-space:nowrap}
+tr.rec td{background:var(--brickbg)}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);display:block;margin-bottom:4px}
+.chg{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:18px 20px;margin:0 0 14px}
+.chg .note{font-size:14px;color:var(--mute);margin-bottom:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pair.one{grid-template-columns:minmax(0,1fr)}
+.was,.new{padding:12px 14px;border-radius:3px;font-size:15px}
+.was{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.new{background:var(--brickbg)}
+.was p,.new p{margin:0 0 8px;max-width:none}
+.was p:last-child,.new p:last-child{margin:0}
+.new .lbl{color:var(--brick)}
+.aside{font-size:14px;color:var(--mute);border-left:2px solid var(--rule);padding-left:12px;margin:0 0 14px}
+.risk li{margin-bottom:12px}
+footer{font-size:13px;color:var(--mute);padding:24px 0 40px}
+@media(max-width:820px){.lead{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.urow{grid-template-columns:minmax(0,1fr) 3ch;gap:8px}
+.ulab{grid-column:1/-1}
+table{font-size:13px}
+th,td{padding:7px 6px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.6em;text-align:start}
+.stack td.n{text-align:start}
+.stack td::before{content:attr(data-l);float:inline-start;width:7.2em;margin-inline-start:-7.6em;font-weight:700;color:var(--mute);white-space:normal}
+.stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.usq i{animation:pop .4s ease-out both}@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="chips"><span class="chip">DRAF</span><span class="chip hot">MENUNGGU KEPUTUSAN TIM</span><span class="chip hot">MENUNGGU KONFIRMASI PEMBIMBING</span></div>
+  <h1>Usulan Penyempitan Cakupan Penelitian <em>AI/NLP Semantic Claim Intelligence</em></h1>
+  <div class="meta">
+    <div><b>Tanggal:</b> 7 Desember 2026</div>
+    <div><b>Penyusun:</b> Danendra Shafi Athallah</div>
+    <div><b>Untuk dibahas dengan:</b> Muhammad Raihaan Perdana, M. Abizzar Gamadrian, Pak Satrio Adi Rukmono, dan Bu Latifa Dwiyanti</div>
+  </div>
+  <p class="meta" style="display:block;max-width:none"><b>Acuan:</b> Bab I resmi (<code>modular/TA1 bab 1.docx</code>, sama dengan <code>bab1/Bab_I_Draft.md</code>), Bab III revisi 1 Desember 2026 (<code>bab3/Bab_III_Draft.md</code>), <code>Penyelarasan Pemahaman Capstone.md</code> (30 Oktober 2026), transkrip bimbingan 30 November 2026, dan data klaim <em>pending</em> RSIA mitra capstone Mei 2026 (berkas Excel di <code>RSIA-source/</code>).</p>
+  <p class="notice"><strong>Penerapan:</strong> teks pada bagian 5 sudah diterapkan ke naskah Bab I, III, dan IV pada 7 Desember 2026 atas persetujuan penulis, dengan penyesuaian yang dicatat pada <a href="#penerapan">bagian 10</a>. Keputusan D1–D3 masih menunggu konfirmasi pembimbing, sedangkan D4 dan D5 menunggu anggota tim. Data RSIA disajikan dalam bentuk agregat tanpa pengenal pasien.</p>
+
+  <div class="lead">
+    <div class="card" aria-labelledby="fig-t">
+      <h2 id="fig-t">Seluruh 18 klaim rawat inap tertunda karena kode diagnosis atau prosedur</h2>
+      <p class="sub">49 klaim <em>pending</em> unik, Mei 2026, dikelompokkan menurut label jenis <em>pending</em> dari verifikator. Satu kotak = satu klaim.</p>
+      <div class="urow ri">
+        <div class="ulab"><b>Rawat inap: Console Algoritma</b>Kode diagnosa atau prosedur tidak tepat<small>Seksio sesarea tanpa kunjungan poli kebidanan 6, konfirmasi indikasi 2, repair episiotomi 2, rawat inap kurang dari 6 jam 1</small></div>
+        <div class="usq" data-n="11"></div><div class="unum">11</div>
+      </div>
+      <div class="urow ri">
+        <div class="ulab"><b>Rawat inap: tidak didukung bukti pelayanan</b>Kode diagnosa atau prosedur tidak tepat<small>Bukti cairan untuk dehidrasi 4, laboratorium transfusi 1, partograf 1</small></div>
+        <div class="usq" data-n="6"></div><div class="unum">6</div>
+      </div>
+      <div class="urow ri">
+        <div class="ulab"><b>Rawat inap: belum sesuai Standar Pelayanan</b>Kode diagnosa atau prosedur tidak tepat<small>Laboratorium leukosit bayi baru lahir 1</small></div>
+        <div class="usq" data-n="1"></div><div class="unum">1</div>
+      </div>
+      <div class="urow">
+        <div class="ulab"><b>Rawat jalan: penagihan pada RS khusus</b>Konfirmasi penagihan tidak tepat<small>Diagnosis sekunder Z37 tidak diinput 31</small></div>
+        <div class="usq" data-n="31"></div><div class="unum">31</div>
+      </div>
+      <div class="urow zero">
+        <div class="ulab"><b>Kontradiksi atau urutan waktu</b>Alasan yang menyebut CPPT dan resume medis bertentangan atau berbeda urutan waktunya</div>
+        <div class="usq" aria-label="tidak ada"></div><div class="unum">0</div>
+      </div>
+      <div class="value">
+        <h4>Bagian nilai pengajuan yang tertunda</h4>
+        <div class="bar" role="img" aria-label="Rawat inap 90,8 persen dari nilai pengajuan tertunda"><span class="a" style="width:90.8%"></span><span class="b" style="width:9.2%"></span></div>
+        <div class="barlab"><span><b>90,8%</b> rawat inap (18 klaim)</span><span>rawat jalan (31 klaim)</span></div>
+      </div>
+    </div>
+
+    <aside class="card ask">
+      <h2>Usulan</h2>
+      <p class="big">Penelitian individual memeriksa satu hal: <strong>apakah setiap diagnosis dan tindakan pada resume medis didukung oleh CPPT dalam episode rawat inap yang sama.</strong></p>
+      <p style="margin:0">Masalah disempitkan, sedangkan pilihan solusi dilonggarkan: mekanisme <em>union</em> lalu deduplikasi dipindahkan dari Bab I ke pilihan rancangan di Bab III.</p>
+      <div>
+        <span class="lbl">Status keputusan, 7 Desember 2026</span>
+        <dl class="tally">
+          <dt style="color:var(--brick)">3</dt><dd>diterapkan, menunggu pembimbing (D1, D2, D3)</dd>
+          <dt>2</dt><dd>menunggu anggota (D4, D5)</dd>
+          <dt>1</dt><dd>diputuskan sementara (D6)</dd>
+          <dt>1</dt><dd>menunggu data (D7)</dd>
+          <dt style="color:var(--brick)">1</dt><dd>terbuka: judul (D8)</dd>
+        </dl>
+      </div>
+      <a class="btn" href="#keputusan">Lihat tabel keputusan</a>
+    </aside>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Bagian dokumen"><div class="wrap">
+  <a href="#ringkasan">1 Ringkasan</a><a href="#dasar">2 Dasar usulan</a><a href="#pilihan">3 Pilihan</a><a href="#rincian">4 Rincian Opsi A</a><a href="#draf">5 Draf rumusan</a><a href="#dampak">6 Dampak</a><a href="#keputusan">7 Keputusan</a><a href="#risiko">8 Risiko</a><a href="#klaim">9 Klaim dan bukti</a><a href="#penerapan">10 Status penerapan</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="ringkasan">
+  <h2>1. Ringkasan</h2>
+  <ul>
+    <li>Pada bimbingan 30 November 2026, Bu Latifa menilai cakupan penelitian ini terlalu luas dan menyarankan agar fokus ditentukan dari penyebab klaim tertunda yang paling sering. Pak Satrio mengingatkan agar proposal tidak mengunci diri pada solusi yang terlalu spesifik.</li>
+    <li>Rancangan sekarang luas pada sisi masalah, tetapi terkunci pada sisi solusi. Sisi masalah mencakup empat kategori ketidaksesuaian untuk seluruh informasi klinis pada rawat inap, rawat jalan, dan IGD. Sisi solusi sudah mengunci mekanisme <em>union</em> lalu deduplikasi pada pertanyaan penelitian, tujuan, dan batasan.</li>
+    <li>Dari 49 klaim <em>pending</em> Mei 2026, tidak ada satu pun yang beralasan kontradiksi antardokumen atau ketidaksesuaian urutan waktu. Ke-18 klaim rawat inap ditandai verifikator sebagai kode diagnosis atau prosedur yang tidak tepat, dan enam di antaranya dinilai tidak didukung bukti pelayanan.</li>
+    <li><strong>Usulan:</strong> penelitian individual memeriksa satu hal, yaitu apakah setiap diagnosis dan tindakan pada resume medis didukung oleh CPPT dalam episode rawat inap yang sama. Mekanisme penggabungan dipindahkan dari Bab I ke pilihan rancangan di Bab III.</li>
+    <li>Usulan ini berdampak pada Bab I, Bab III, dan Bab IV. Usulan ini juga menyentuh dua kesepakatan tim, yaitu daftar jenis ketidaksesuaian dan definisi temuan yang sama. Keputusan yang diminta tercantum pada <a href="#keputusan">bagian 7</a>, dan status penerapannya pada <a href="#penerapan">bagian 10</a>.</li>
+  </ul>
+</section>
+
+<section id="dasar">
+  <h2>2. Dasar usulan</h2>
+
+  <h3>2.1 Arahan bimbingan 30 November 2026</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Waktu</th><th>Pembicara</th><th>Inti arahan</th></tr></thead>
+    <tbody>
+      <tr><td class="nw">0:14:46</td><td class="nw">Bu Latifa</td><td>“Tidak sesuai” harus jelas: tidak sesuai antara apa dan menurut aturan apa.</td></tr>
+      <tr><td class="nw">0:17:19</td><td class="nw">Bu Latifa</td><td>Kategori kontradiksi sangat lebar. Contoh eGFR pada penyakit ginjal menunjukkan bahwa sistem harus mengetahui atribut yang dicari untuk setiap penyakit, padahal satu rumah sakit menangani banyak penyakit. Cari tahu penyebab klaim paling sering dikembalikan, kerjakan yang paling penting lebih dahulu, dan perhatikan batas waktu.</td></tr>
+      <tr><td class="nw">0:21:12</td><td class="nw">Bu Latifa</td><td>Pemeriksaan manual oleh BPJS kemungkinan besar berfokus pada kelengkapan. Ekstrak isi dokumen, lalu petakan terhadap kebutuhannya.</td></tr>
+      <tr><td class="nw">0:24:06</td><td class="nw">Bu Latifa</td><td>Contoh pembagian kerja: ada daftar butir yang wajib ada, isinya diisi dari dokumen, lalu butir yang kosong atau salah menentukan tindak lanjut.</td></tr>
+      <tr><td class="nw">1:15:22–1:17:47</td><td class="nw">Bu Latifa</td><td>Buat sederhana dan gambarkan garis besarnya lebih dahulu.</td></tr>
+      <tr><td class="nw">1:18:27</td><td class="nw">Pak Satrio</td><td>Pada tahap proposal, jangan membatasi diri dengan solusi yang terlalu spesifik.</td></tr>
+      <tr><td class="nw">1:20:11–1:24:00</td><td class="nw">Pak Satrio</td><td>Batas tiga halaman adalah latihan abstraksi untuk memilih bagian yang esensial.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Kedua arahan itu sejalan: masalah perlu disempitkan, sedangkan pilihan solusi perlu dilonggarkan.</p>
+
+  <h3>2.2 Data klaim <em>pending</em> Mei 2026</h3>
+  <p>Berkas sumber memuat 50 baris. Satu SEP (alasan rawat inap kurang dari 6 jam) tercatat dua kali, sehingga klaim uniknya berjumlah 49. Angka ini sama dengan <code>Penyelarasan Pemahaman Capstone.md</code>. Label jenis <em>pending</em> ditulis apa adanya dari kolom verifikator; kolom alasan merupakan ringkasan teks verifikator.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Rawat</th><th>Jenis <em>pending</em> (label verifikator)</th><th>Alasan (ringkasan)</th><th class="n">Klaim</th></tr></thead>
+    <tbody>
+      <tr><td>Jalan</td><td>“Konfirmasi penagihan Klaim pada RS Khusus tidak tepat”</td><td>Diagnosis sekunder Z37 tidak diinput pada persalinan</td><td class="n">31</td></tr>
+      <tr><td>Inap</td><td>“Konfirmasi kode diagnosa atau prosedur tidak tepat: Console Algoritma”</td><td>Tagihan seksio sesarea tanpa riwayat kunjungan poli kebidanan</td><td class="n">6</td></tr>
+      <tr><td>Inap</td><td>(sama)</td><td>Konfirmasi indikasi seksio sesarea atau indikasi rawat inap faringitis akut</td><td class="n">2</td></tr>
+      <tr><td>Inap</td><td>(sama)</td><td>Kode prosedur repair episiotomi</td><td class="n">2</td></tr>
+      <tr><td>Inap</td><td>(sama)</td><td>Rawat inap kurang dari 6 jam ditagihkan sebagai RJTL</td><td class="n">1</td></tr>
+      <tr><td>Inap</td><td>“Konfirmasi kode diagnosa atau prosedur tidak tepat: tidak didukung bukti pelayanan”</td><td>Bukti pemberian cairan untuk diagnosis dehidrasi</td><td class="n">4</td></tr>
+      <tr><td>Inap</td><td>(sama)</td><td>Hasil laboratorium sebelum dan sesudah transfusi untuk diagnosis anemia</td><td class="n">1</td></tr>
+      <tr><td>Inap</td><td>(sama)</td><td>Partograf tidak ada</td><td class="n">1</td></tr>
+      <tr><td>Inap</td><td>“Konfirmasi kode diagnosa atau prosedur tidak tepat: belum sesuai dengan Standar Pelayanan”</td><td>Hasil laboratorium leukosit bayi baru lahir</td><td class="n">1</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Pembacaan data:</strong></p>
+  <ul>
+    <li>Klaim rawat inap berjumlah 18 dari 49 klaim, tetapi mencakup 90,8% nilai pengajuan yang tertunda.</li>
+    <li>Seluruh klaim rawat inap tertunda karena verifikator meragukan diagnosis atau prosedur yang dikodekan. Keraguan itu menyangkut indikasi, bukti pendukung, atau ketepatan kodenya.</li>
+    <li>Tidak ada alasan yang menyebut informasi CPPT dan resume medis saling bertentangan atau berbeda urutan waktunya. Kategori <em>contradiction</em> dan <em>contextual/temporal mismatch</em> tidak muncul pada data ini.</li>
+    <li>Data ini hanya mencakup satu bulan di satu rumah sakit dan tidak menunjukkan bahwa ketidaksesuaian CPPT dan resume medis menyebabkan klaim tertunda. Usulan ini memakai data tersebut untuk menentukan prioritas, bukan untuk menyatakan hubungan sebab-akibat.</li>
+  </ul>
+
+  <h3>2.3 Pemeriksaan berkas klaim</h3>
+  <p>Berkas klaim pada <code>RSIA-source/RANAP</code> (98 PDF) dan <code>RSIA-source/RAJAL</code> (84 PDF) diperiksa secara otomatis pada lapisan teksnya. Isi halaman yang berupa gambar tidak ikut terbaca.</p>
+  <ul>
+    <li>Berkas klaim untuk ke-49 klaim tertunda tersedia di salah satu dari kedua folder tersebut.</li>
+    <li>Resume medis terdapat pada 98 dari 98 berkas rawat inap dan 83 dari 84 berkas rawat jalan. Kata “CPPT” atau “catatan perkembangan” tidak ditemukan pada satu pun dari 182 berkas. Teks CPPT untuk penelitian harus diperoleh dari ekspor SIMRS, bukan dari berkas klaim.</li>
+    <li>Ke-31 berkas rawat jalan dengan alasan Z37 memuat kode Z48 dan kata “kontrol”, tetapi tidak memuat kata “persalinan” atau “partus”. Indikasi awalnya, kunjungan tersebut merupakan kontrol pascabedah atau pascapersalinan, sehingga persalinannya tercatat pada episode sebelumnya. Bila indikasi ini benar, alasan Z37 tidak dapat diperiksa dari CPPT dan resume medis dalam satu episode. Riwayat kunjungan sebelumnya juga sudah dikeluarkan dari lingkup tim.</li>
+    <li>Temuan pada butir sebelumnya berbeda dengan keterangan <code>Penyelarasan Pemahaman Capstone.md</code> (“Persalinan tercatat, tetapi kode Z37 tidak ada”). Tiga sampai lima berkas perlu dibuka manual dan ditanyakan kepada koder RSIA sebelum indikasi ini dipakai (keputusan D7).</li>
+  </ul>
+
+  <h3>2.4 Masalah pada rancangan sekarang</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Aspek</th><th>Rancangan sekarang</th><th>Masalah</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Objek informasi</strong></td><td>Tidak dirinci. Definisi <em>omission</em> memakai frasa “informasi relevan”.</td><td>Pertanyaan Bu Latifa (0:14:46) belum terjawab, dan aturan <em>rule-based</em> tidak memiliki batas.</td></tr>
+      <tr><td><strong>Kategori</strong></td><td>Empat kategori (I.1)</td><td>Dua kategori tidak muncul pada data <em>pending</em>. Kategori <em>contradiction</em> menuntut pengetahuan per penyakit, seperti contoh eGFR.</td></tr>
+      <tr><td><strong>Jenis perawatan</strong></td><td>Rawat inap dan rawat jalan bersyarat (I.2); IGD disebut pada I.4 butir 1–2</td><td>Pertanyaan penelitian hanya memisahkan rawat inap dan rawat jalan, sehingga kedudukan IGD tidak konsisten. Pelaporan per jenis perawatan juga menggandakan jumlah hasil.</td></tr>
+      <tr><td><strong>Mekanisme penggabungan</strong></td><td><em>Union</em> lalu deduplikasi ditulis pada I.1, I.2, tujuan khusus 3, I.4 butir 7, dan I.5 langkah 3</td><td>Tabel III.1 menyebut <em>union</em> sebagai pilihan awal yang dapat berubah. Bila pilihan itu berubah, pertanyaan penelitian ikut berubah.</td></tr>
+      <tr><td><strong>Definisi temuan yang sama</strong></td><td>I.5 langkah 3 memakai kategori, kriteria taksonomi, objek informasi, dan lokasi bukti</td><td>Kontrak keluaran III.2.2 tidak memuat objek informasi dan kriteria taksonomi.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pilihan">
+  <h2>3. Pilihan penyempitan</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Opsi</th><th>Isi</th><th>Kelebihan</th><th>Kekurangan</th></tr></thead>
+    <tbody>
+      <tr class="rec"><td><strong>A (rekomendasi).</strong> Dukungan CPPT terhadap diagnosis dan tindakan</td><td>Setiap diagnosis dan tindakan pada resume medis diperiksa: apakah CPPT dalam episode rawat inap yang sama memuat dasarnya? Pernyataan CPPT yang bertentangan dengan butir itu juga dihitung sebagai tidak didukung.</td><td>Paling dekat dengan alasan <em>pending</em> rawat inap (indikasi dan bukti diagnosis). Menjawab pertanyaan “tidak sesuai antara apa”. Aturan dapat dibatasi pada daftar diagnosis terpilih, sehingga menjawab contoh eGFR. RAG tetap relevan karena bukti dicari dalam teks bebas CPPT. Pelabelan menjadi penilaian per butir.</td><td>Arah sebaliknya (diagnosis di CPPT yang tidak dicantumkan pada resume) tidak diperiksa. Kasus positif dapat sedikit. Pembeda dari Zeba dkk. perlu dirumuskan ulang.</td></tr>
+      <tr><td><strong>B.</strong> Kelengkapan butir wajib (daftar periksa)</td><td>Penelitian mengekstrak butir wajib dari dokumen dan menandai butir yang kosong; bagian Abizzar menyusun daftar periksa (Bu Latifa 0:24:06).</td><td>Paling dekat dengan contoh Bu Latifa dan paling sederhana.</td><td>Kekosongan pada data <em>pending</em> menyangkut dokumen pendukung terpisah, yang berada di luar lingkup tim. Tugas berubah menjadi ekstraksi, sehingga perbandingan <em>rule-based</em>, RAG, dan kombinasinya serta celah pada Bab II kehilangan dasar. Pembagian kerja dengan Abizzar juga berubah.</td></tr>
+      <tr><td><strong>C.</strong> Empat kategori dipertahankan dengan objek dibatasi</td><td>Keempat kategori tetap dipakai, tetapi hanya untuk diagnosis dan tindakan.</td><td>Perubahan Bab I paling sedikit.</td><td>Pelabelan tetap memakai empat kategori. Dua kategori tidak muncul pada data, dan kontradiksi atau ketidaksesuaian waktu pada diagnosis sulit dibedakan dari perkembangan klinis.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Opsi A direkomendasikan karena mempersempit masalah secara nyata dan tetap mempertahankan pertanyaan penelitian tentang kombinasi <em>rule-based</em> dan RAG.</p>
+</section>
+
+<section id="rincian">
+  <h2>4. Rincian usulan (Opsi A)</h2>
+
+  <h3>4.1 Yang diperiksa</h3>
+  <ul>
+    <li><strong>Objek:</strong> setiap diagnosis (utama dan sekunder) dan tindakan pada resume medis. Butir-butir ini merupakan sumber pengodean INA-CBG (Kementerian Kesehatan Republik Indonesia, 2021, hlm. 23; sudah dirujuk pada I.1).</li>
+    <li><strong>Pertanyaan per butir:</strong> apakah CPPT dalam episode yang sama memuat dasar butir tersebut, misalnya temuan klinis, hasil pemeriksaan yang dicatat di CPPT, tindakan yang dilaksanakan, atau indikasinya?</li>
+    <li><strong>Tidak didukung:</strong> CPPT tidak memuat dasarnya, atau CPPT menyatakan sebaliknya (misalnya diagnosis yang sudah disingkirkan).</li>
+    <li><strong>Perkembangan klinis:</strong> diagnosis yang baru ditegakkan pada akhir episode tetap dinilai didukung apabila dasarnya tercatat di CPPT. Pengecualian pada I.1 dengan demikian tetap berlaku tanpa kategori tersendiri.</li>
+    <li><strong>Informasi lain pada CPPT,</strong> seperti riwayat alergi, obat, dan tanda vital, hanya dipakai sebagai bukti.</li>
+  </ul>
+
+  <h3>4.2 Yang dikeluarkan dari penelitian individual</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Hal</th><th>Perlakuan yang diusulkan</th><th>Alasan</th></tr></thead>
+    <tbody>
+      <tr><td><em>Contradiction</em> dan <em>contextual/temporal mismatch</em> pada informasi selain diagnosis dan tindakan</td><td>Saran penelitian lanjutan</td><td>Tidak muncul pada data <em>pending</em> dan menuntut pengetahuan per penyakit</td></tr>
+      <tr><td>Diagnosis atau tindakan yang tercatat di CPPT, tetapi tidak dicantumkan pada resume medis</td><td>Saran penelitian lanjutan atau ditambahkan bila waktu memungkinkan (D1)</td><td>Menuntut pengenalan seluruh diagnosis dan tindakan dalam teks bebas CPPT dan tidak terwakili pada data <em>pending</em></td></tr>
+      <tr><td>Ketepatan kode (contoh: episiotomi) dan kode wajib (contoh: Z37)</td><td>Di luar pertanyaan penelitian 1; diputuskan tim (D4)</td><td>Memerlukan pengetahuan pengodean; alasan Z37 kemungkinan bersifat lintas episode (2.3)</td></tr>
+      <tr><td>Data ibu–bayi yang tidak sejalan</td><td>Diputuskan tim (D4)</td><td>Termasuk tugas Danendra pada <code>Penyelarasan</code> dan berkaitan dengan judul Raihaan</td></tr>
+      <tr><td>Data administratif episode (rawat inap kurang dari 6 jam)</td><td>Dapat dibuat sebagai aturan sederhana capstone di luar pertanyaan penelitian 1 (D4)</td><td>Cukup diperiksa dari jam masuk dan keluar</td></tr>
+      <tr><td>Indikasi terhadap rekomendasi TKMKB</td><td>Saran penelitian lanjutan</td><td>Memerlukan rujukan di luar CPPT dan resume medis</td></tr>
+      <tr><td>Rawat jalan</td><td>Di luar pertanyaan penelitian 1 dan 2 (D2)</td><td>Keberadaan CPPT rawat jalan belum pasti (<code>Penyelarasan</code>, butir terbuka 4), dan alasan <em>pending</em> rawat jalan tidak bergantung pada CPPT</td></tr>
+      <tr><td>IGD yang berdiri sendiri</td><td>Dihapus dari I.4 butir 1–2</td><td>Tidak termasuk lingkup tim. Menurut <code>Penyelarasan</code>, IGD yang berlanjut ke rawat inap pada hari yang sama dan IGD lebih dari 6 jam tetap menjadi bagian episode rawat inap</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4.3 Yang dilonggarkan</h3>
+  <ul>
+    <li><strong>Mekanisme penggabungan.</strong> Bab I cukup menyebut “kombinasi”. <em>Union</em> lalu deduplikasi tetap menjadi pilihan awal pada Tabel III.1 (P3), sesuai arahan Pak Satrio (1:18:27).</li>
+    <li><strong>Cakupan aturan <em>rule-based</em>.</strong> Cakupan ini menjadi keputusan rancangan baru di Tabel III.1. Alternatifnya adalah (a) seluruh diagnosis dan tindakan; (b) daftar diagnosis dan tindakan yang paling sering muncul pada data pengembangan, dengan kriteria yang disepakati bersama tenaga ahli; atau (c) hanya diagnosis yang muncul pada data <em>pending</em>. Pilihan awalnya (b), sedangkan M2b tetap memeriksa seluruh butir. Panjang daftar ditetapkan setelah data pengembangan tersedia.</li>
+    <li><strong>Peran LLM pada M1.</strong> Butir diagnosis dan tindakan pada resume medis sudah berupa isian terpisah, dan entri CPPT sudah berpengenal. Pemecahan proposisi berbasis LLM mungkin tidak lagi diperlukan. Bila M1 tidak memakai LLM, konfigurasi <em>rule-based</em> benar-benar bebas LLM. Akibatnya, catatan validitas pada III.2.2 dan risiko R4 pada Bab IV berubah (D6).</li>
+  </ul>
+
+  <h3>4.4 Perbandingan beban kerja</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Aspek</th><th>Rancangan sekarang</th><th>Usulan</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Objek informasi</strong></td><td>Seluruh informasi klinis, tidak dirinci</td><td>Diagnosis dan tindakan pada resume medis</td></tr>
+      <tr><td><strong>Jenis ketidaksesuaian</strong></td><td>Empat kategori</td><td>Satu jenis: tidak didukung CPPT, termasuk yang bertentangan</td></tr>
+      <tr><td><strong>Arah pemeriksaan</strong></td><td>Dua arah</td><td>Dari resume medis ke CPPT</td></tr>
+      <tr><td><strong>Jenis perawatan yang dievaluasi</strong></td><td>Rawat inap, rawat jalan bersyarat, dan IGD pada batasan</td><td>Rawat inap, termasuk IGD yang menjadi bagian episode rawat inap</td></tr>
+      <tr><td><strong>Hasil yang dilaporkan</strong></td><td>Dua pertanyaan × dua jenis perawatan</td><td>Dua pertanyaan × satu jenis perawatan</td></tr>
+      <tr><td><strong>Aturan <em>rule-based</em></strong></td><td>Per kategori untuk seluruh informasi</td><td>Kriteria dukungan untuk daftar diagnosis dan tindakan terpilih</td></tr>
+      <tr><td><strong>Pelabelan tenaga ahli</strong></td><td>Mencari temuan bebas dalam empat kategori</td><td>Menilai setiap butir resume sebagai didukung atau tidak didukung</td></tr>
+      <tr><td><strong>Kriteria temuan yang sama</strong></td><td>Kategori, kriteria taksonomi, objek informasi, dan lokasi bukti yang beririsan</td><td>Butir diagnosis atau tindakan yang sama pada isian dan revisi yang sama</td></tr>
+      <tr><td><strong>Mekanisme penggabungan</strong></td><td>Dikunci di Bab I</td><td>Pilihan awal di Bab III</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="draf">
+  <h2>5. Draf rumusan baru</h2>
+  <p>Bagian ini hanya memuat kalimat yang berubah. Kalimat lain dipertahankan. Teks usulan ditulis sebagai naskah sehingga tidak memuat nomor keputusan.</p>
+
+  <h3>5.1 Bab I</h3>
+
+  <div class="chg"><h4>I.1, paragraf data <em>pending</em></h4>
+    <p class="note">Kalimat pertama diganti; kalimat tentang Permenkes 26/2021, Simbolon dan Gani (2023), serta penolakan asumsi sebab-akibat dipertahankan.</p>
+    <div class="pair">
+      <div class="was"><span class="lbl">Sekarang</span><p>“Data klaim <em>pending</em> Mei 2026 menunjukkan alasan yang beragam, antara lain diagnosis yang tidak diinput, konfirmasi indikasi klinis, kelengkapan dokumen pendukung, dan ketepatan pengodean.”</p></div>
+      <div class="new"><span class="lbl">Usulan</span><p>“Pada Mei 2026, RSIA mitra capstone mencatat 49 klaim <em>pending</em>. Sebanyak 31 klaim rawat jalan tertunda karena satu alasan, yaitu diagnosis sekunder Z37 tidak diinput. Ke-18 klaim rawat inap, yang mencakup 90,8% nilai klaim tertunda, ditandai verifikator sebagai kode diagnosis atau prosedur yang tidak tepat; enam di antaranya dinilai tidak didukung bukti pelayanan.”</p></div>
+    </div>
+  </div>
+
+  <div class="chg"><h4>I.1, paragraf kategori</h4>
+    <p class="note">Kalimat pertama dan kedua dipertahankan; kalimat ketiga, kalimat keempat, dan daftar empat kategori diganti.</p>
+    <div class="pair one">
+      <div class="new"><span class="lbl">Usulan</span><p>“Karena pengodean mengambil diagnosis dan tindakan dari resume medis, penelitian ini memeriksa apakah setiap diagnosis dan tindakan pada resume medis didukung oleh CPPT dalam episode yang sama. Diagnosis atau tindakan dinilai tidak didukung apabila CPPT tidak memuat dasarnya atau menyatakan sebaliknya. Dasar tersebut dapat berupa temuan klinis, hasil pemeriksaan yang dicatat, atau indikasi. Diagnosis yang baru ditegakkan pada akhir episode tetap dinilai didukung apabila dasarnya tercatat di CPPT.”</p></div>
+    </div>
+  </div>
+
+  <div class="chg"><h4>I.1, paragraf terakhir</h4>
+    <div class="pair">
+      <div class="was"><span class="lbl">Sekarang</span><p>“Capstone mengembangkan dua komponen pemeriksaan untuk keempat kategori tersebut, … Untuk evaluasi, keluaran keduanya pada versi dokumen yang sama disatukan dengan mekanisme <em>union</em> lalu dideduplikasi. Penggabungan ini tidak menurunkan <em>recall</em> dibandingkan komponen terbaik, tetapi dapat menurunkan <em>precision</em>, sehingga keunggulan kombinasi tidak diasumsikan sebelum pengujian.”</p></div>
+      <div class="new"><span class="lbl">Usulan</span><p>“Capstone mengembangkan dua komponen pemeriksaan, yaitu pemeriksaan berbasis aturan (<em>rule-based</em>) dan pemeriksaan kecerdasan artifisial serta pemrosesan bahasa alami (AI/NLP) berbasis <em>retrieval-augmented generation</em> (RAG). Keluaran keduanya digabungkan untuk evaluasi, dan keunggulan kombinasi tidak diasumsikan sebelum pengujian.”</p><p>Kalimat terakhir paragraf ini dipertahankan.</p></div>
+    </div>
+  </div>
+
+  <div class="chg"><h4>I.2, paragraf pertama</h4>
+    <div class="pair one">
+      <div class="new"><span class="lbl">Usulan</span><p>“Persoalan utama penelitian ini adalah bagaimana memeriksa secara sistematis apakah diagnosis dan tindakan pada resume medis didukung oleh CPPT dalam satu episode rawat inap. Pemeriksaan perlu membedakan diagnosis atau tindakan yang tidak memiliki dasar di CPPT dari diagnosis atau tindakan yang dasarnya dicatat dengan istilah, singkatan, atau waktu yang berbeda.”</p><p>Kalimat ketiga tentang alasan dan rujukan bukti dipertahankan.</p></div>
+    </div>
+  </div>
+
+  <div class="chg"><h4>I.2, paragraf kedua</h4>
+    <div class="pair">
+      <div class="was"><span class="lbl">Sekarang</span><p>“Kedua komponen diarahkan pada taksonomi ketidaksesuaian yang sama. Pada versi dokumen yang sama, keluaran keduanya digabungkan menggunakan mekanisme <em>union</em> lalu dideduplikasi.”</p></div>
+      <div class="new"><span class="lbl">Usulan</span><p>“Kedua komponen memeriksa butir diagnosis dan tindakan yang sama, lalu keluarannya digabungkan pada versi dokumen yang sama.”</p></div>
+    </div>
+  </div>
+
+  <div class="chg"><h4>I.2, pengantar pertanyaan penelitian</h4>
+    <p class="note" style="margin:0">Kalimat “Keduanya dijawab secara terpisah untuk rawat inap dan rawat jalan. Evaluasi rawat jalan hanya dilakukan apabila CPPT dan resume medisnya tersedia serta memadai untuk diperiksa.” dihapus.</p>
+  </div>
+
+  <div class="chg"><h4>Pertanyaan penelitian 1</h4>
+    <p class="note">Ambang tidak diubah.</p>
+    <div class="pair one">
+      <div class="new"><span class="lbl">Usulan</span><p>“Bagaimana kemampuan kombinasi pemeriksaan <em>rule-based</em> dan AI/NLP berbasis RAG dalam mendeteksi diagnosis dan tindakan pada resume medis yang tidak didukung CPPT pada episode rawat inap kasus kebidanan dan anak di RSIA mitra capstone, ditinjau dari pencapaian <em>precision</em> dan <em>recall</em> masing-masing sekurang-kurangnya 0,80 serta nilai kedua metrik yang lebih tinggi daripada hasil masing-masing komponen pada data uji dan label acuan yang sama?”</p></div>
+    </div>
+  </div>
+
+  <div class="chg"><h4>Pertanyaan penelitian 2</h4>
+    <p class="note" style="margin:0">Frasa “untuk setiap jenis perawatan” dihapus.</p>
+  </div>
+
+  <div class="chg"><h4>I.3</h4>
+    <div class="pair one">
+      <div class="new"><span class="lbl">Tujuan utama, usulan</span><p>“Tujuan utama penelitian ini adalah membangun dan mengevaluasi komponen analisis semantik untuk membentuk temuan diagnosis dan tindakan pada resume medis yang tidak didukung CPPT dalam satu episode rawat inap, serta mengevaluasi ketepatan deteksi dan kejelasan alasan maupun rujukan dari kombinasi pemeriksaan berbasis aturan dan AI/NLP berbasis RAG.”</p></div>
+      <div class="new"><span class="lbl">Tujuan khusus 1, usulan</span><p>“Menyusun dan menerapkan definisi operasional dukungan CPPT terhadap diagnosis dan tindakan pada resume medis.”</p></div>
+      <div class="new"><span class="lbl">Tujuan khusus 3, usulan</span><p>“Menggabungkan keluaran pemeriksaan <em>rule-based</em> dan AI/NLP berbasis RAG.”</p></div>
+    </div>
+    <p class="note" style="margin:12px 0 0">Kalimat “Kedua ukuran keberhasilan utama dilaporkan secara terpisah untuk rawat inap dan rawat jalan.” dihapus.</p>
+  </div>
+
+  <div class="chg"><h4>I.4</h4>
+    <div class="pair one">
+      <div class="new"><span class="lbl">Butir 1, usulan</span><p>“Penelitian memeriksa apakah diagnosis (utama dan sekunder) dan tindakan pada resume medis didukung oleh CPPT dalam satu episode rawat inap. Informasi lain pada CPPT, seperti riwayat alergi, obat, dan tanda vital, dipakai sebagai bukti pendukung.”</p></div>
+      <div class="new"><span class="lbl">Butir 2, usulan</span><p>“Penelitian dibatasi pada episode rawat inap kasus kebidanan dan anak di RSIA mitra capstone.”</p></div>
+      <div class="new"><span class="lbl">Butir 3, kalimat terakhir, usulan</span><p>“Dengan demikian, dukungan terhadap diagnosis dan tindakan dinilai hanya berdasarkan isi CPPT.”</p></div>
+      <div class="new"><span class="lbl">Butir 4, usulan</span><p>“Satu episode rawat inap menjadi unit sampling sesuai ketentuan INA-CBG dalam Permenkes 26/2021, termasuk pelayanan yang menjadi bagian dari episode tersebut.”</p></div>
+      <div class="new"><span class="lbl">Butir 7</span><p>Frasa “kombinasi <em>union</em> lalu deduplikasi” diganti menjadi “kombinasi keduanya”.</p></div>
+      <div class="new"><span class="lbl">Butir 9, usulan</span><p>“Kesimpulan penelitian dibatasi pada data, episode rawat inap kasus kebidanan dan anak, dokumen, definisi ketidaksesuaian, serta konfigurasi yang diuji di RSIA mitra capstone.” Kalimat kedua dipertahankan.</p></div>
+    </div>
+  </div>
+
+  <div class="chg"><h4>I.5</h4>
+    <div class="pair one">
+      <div class="new"><span class="lbl">Langkah 2, dua kalimat pertama, usulan</span><p>“Dua tenaga ahli secara independen menilai setiap diagnosis dan tindakan pada resume medis data uji sebagai didukung atau tidak didukung CPPT. Setiap label tidak didukung mencakup episode, diagnosis atau tindakan yang dipersoalkan, alasan, dan bukti pendukung.”</p></div>
+      <div class="new"><span class="lbl">Langkah 3, usulan</span><p>Kalimat “Kedua komponen diarahkan untuk memeriksa seluruh kategori ketidaksesuaian yang sama.” diganti menjadi “Kedua komponen memeriksa seluruh butir diagnosis dan tindakan yang sama.”</p><p>Kalimat “Keluaran masing-masing komponen memuat kategori, alasan, rujukan, dan lokasi bukti.” diganti menjadi “Keluaran masing-masing komponen memuat butir diagnosis atau tindakan yang dipersoalkan, alasan, rujukan, dan lokasi bukti.”</p><p>Dua kalimat tentang penggabungan diganti menjadi “Pada versi dokumen yang sama, hasil keduanya kemudian digabungkan. Dua temuan dianggap sama apabila menunjuk butir diagnosis atau tindakan yang sama pada isian dan revisi resume medis yang sama.”</p></div>
+      <div class="new"><span class="lbl">Langkah 4</span><p>Frasa “secara terpisah untuk rawat inap dan rawat jalan” dihapus, dan “di luar taksonomi penelitian” diganti menjadi “di luar definisi ketidaksesuaian penelitian”.</p></div>
+      <div class="new"><span class="lbl">Langkah 5</span><p>Frasa “secara terpisah pada rawat inap dan rawat jalan” dihapus.</p></div>
+    </div>
+  </div>
+
+  <h3>5.2 Bab III</h3>
+
+  <div class="chg"><h4>III.1, paragraf kedua</h4>
+    <p class="note">Kalimat pertama dipertahankan; kalimat kedua dan ketiga diganti.</p>
+    <div class="pair one">
+      <div class="new"><span class="lbl">Usulan</span><p>“Pada Mei 2026, ke-18 klaim rawat inap yang tertunda di RSIA mitra capstone ditandai verifikator sebagai kode diagnosis atau prosedur yang tidak tepat; pada empat klaim, misalnya, verifikator meminta bukti pemberian cairan untuk diagnosis dehidrasi. Yang diharapkan adalah diagnosis dan tindakan pada resume medis yang tidak didukung CPPT dalam episode yang sama teridentifikasi sebelum pengodean. Diagnosis yang dasarnya tercatat dengan istilah atau pada waktu yang berbeda tetap dinilai didukung (subbab I.1).”</p></div>
+    </div>
+  </div>
+
+  <div class="chg"><h4>III.1, paragraf ketiga</h4>
+    <p class="note">Frasa “putusan biner tanpa jenis ketidaksesuaian” tidak dapat lagi dipakai sebagai pembeda karena usulan ini juga menilai setiap butir secara biner. Pembeda yang tersisa adalah sumber resume (ditulis DPJP, bukan LLM), CPPT yang terdiri atas banyak entri, bahasa, dan perbandingan tiga konfigurasi.</p>
+    <div class="pair one">
+      <div class="new"><span class="lbl">Usulan</span><p>“Dietrich dan Stubbert (2026, hlm. 96–98, 100) memeriksa satu catatan pemulangan, sedangkan Zeba dkk. (2026, hlm. 1–4, 15) menilai ringkasan buatan model bahasa besar (LLM); data keduanya berbahasa Inggris.” Kalimat tentang Ijadi Maghsoodi dkk. dipertahankan.</p><p>Kalimat terakhir diganti menjadi “Pembandingan pemeriksaan <em>rule-based</em>, AI/NLP berbasis RAG, dan kombinasinya untuk memeriksa dukungan CPPT terhadap diagnosis dan tindakan pada resume medis berbahasa Indonesia belum ada (subbab II.1–II.4).”</p></div>
+    </div>
+  </div>
+
+  <div class="chg"><h4>Gambar III.1</h4>
+    <ul style="margin:0">
+      <li>Catatan titik masalah diganti menjadi “Titik masalah: tidak ada langkah yang memeriksa apakah diagnosis dan tindakan pada resume medis didukung CPPT sebelum dikodekan”.</li>
+      <li>Cabang “[tertunda]” diberi catatan “Mei 2026: 18 klaim rawat inap tertunda karena kode diagnosis atau prosedur dinilai tidak tepat”.</li>
+      <li style="margin-bottom:0">Keterangan sumber gambar ditambah “data klaim <em>pending</em> RSIA mitra capstone, Mei 2026”.</li>
+    </ul>
+  </div>
+
+  <div class="chg"><h4>III.2, pembuka</h4>
+    <div class="pair one">
+      <div class="new"><span class="lbl">Usulan</span><p>Kalimat tentang M3 diganti menjadi “Untuk evaluasi di luar alur pemeriksaan, M3 menggabungkan temuan keduanya per butir diagnosis atau tindakan pada satu versi dokumen per episode, dan M4 mengukur ketiga konfigurasi.” Kalimat tentang M1 menunggu D6.</p></div>
+    </div>
+  </div>
+
+  <div class="chg"><h4>Tabel III.1, baris baru</h4>
+    <div class="scroll"><table class="stack" style="margin-bottom:8px">
+      <thead><tr><th>Persoalan</th><th>Alternatif dan pilihan awal</th><th>Alasan dan batas</th></tr></thead>
+      <tbody><tr><td>P4. Aturan <em>rule-based</em> memerlukan kriteria dukungan per diagnosis atau tindakan.</td><td>(a) seluruh diagnosis dan tindakan, (b) daftar yang paling sering muncul pada data pengembangan dengan kriteria yang disepakati tenaga ahli, atau (c) hanya diagnosis pada data klaim <em>pending</em>. Pilihan awal: (b) pada M2a.</td><td>(a) menuntut kriteria untuk setiap penyakit dan (c) terlalu sedikit untuk evaluasi. Batas: butir di luar daftar hanya diperiksa M2b.</td></tr></tbody>
+    </table></div>
+    <p class="note" style="margin:0">Baris P1 menunggu D6.</p>
+  </div>
+
+  <div class="chg"><h4>III.2.2, kontrak keluaran</h4>
+    <div class="pair">
+      <div class="was"><span class="lbl">Sekarang</span><p>“Keluarannya adalah temuan mentah berisi kategori, alasan, rujukan, komponen asal, dan lokasi bukti …”</p></div>
+      <div class="new"><span class="lbl">Usulan</span><p>“Keluarannya adalah temuan mentah berisi butir diagnosis atau tindakan yang dipersoalkan, jenis ketidaksesuaian, alasan, rujukan, komponen asal, dan lokasi bukti …”</p></div>
+    </div>
+  </div>
+  <p>Perubahan ini sekaligus menutup selisih antara kontrak keluaran dan kriteria temuan yang sama pada I.5. Ruang halaman Bab III saat ini hampir nol (baris terakhir pada y = 750 pt dari batas 754 pt). Penambahan pada III.1 perlu diimbangi dengan pemadatan paragraf literatur dan, bila D6 memutuskan M1 tanpa LLM, penghapusan kalimat validitas tentang M1 pada III.2.2.</p>
+
+  <h3>5.3 Bab IV</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Lokasi</th><th>Perubahan</th></tr></thead>
+    <tbody>
+      <tr><td><strong>T1</strong></td><td>“menetapkan definisi operasional keempat kategori ketidaksesuaian” menjadi “menetapkan definisi operasional dukungan CPPT serta daftar diagnosis dan tindakan untuk aturan <em>rule-based</em>”</td></tr>
+      <tr><td><strong>T2</strong></td><td>Menunggu D6 (penyusunan <em>prompt</em> pemecah proposisi mungkin dihapus)</td></tr>
+      <tr><td><strong>T3</strong></td><td>“aturan eksplisit per kategori” menjadi “kriteria dukungan untuk daftar diagnosis dan tindakan terpilih”</td></tr>
+      <tr><td><strong>T6</strong></td><td>Frasa tentang pelaporan rawat inap dan rawat jalan secara terpisah dihapus</td></tr>
+      <tr><td><strong>R4</strong></td><td>Menunggu D6 (kalimat “karena M1 memakai LLM, perubahan itu memengaruhi ketiga konfigurasi”)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="dampak">
+  <h2>6. Dampak lintas bab dan lintas proposal</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Bagian atau pihak</th><th>Dampak</th><th>Tindakan</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Bab I</strong></td><td>I.1–I.5 (bagian 5.1)</td><td>Diterapkan setelah D1–D3</td></tr>
+      <tr><td><strong>Bab II</strong></td><td>Istilah keempat kategori tidak ditemukan pada II.1–II.4</td><td>Tidak ada perubahan; diperiksa ulang setelah D1</td></tr>
+      <tr><td><strong>Bab III</strong></td><td>III.1, Gambar III.1, III.2, Tabel III.1, dan III.2.2</td><td>Diterapkan setelah D1–D3; jumlah halaman diukur ulang pada render Word</td></tr>
+      <tr><td><strong>Bab IV</strong></td><td>T1, T3, T6, serta T2 dan R4 bila D6 berubah</td><td>Diterapkan bersama Bab III</td></tr>
+      <tr><td><strong>Abizzar</strong></td><td>Daftar jenis ketidaksesuaian (<code>Penyelarasan</code>, butir terbuka 1) dan definisi temuan yang sama yang disepakati 30 November ikut berubah. Contoh Z37 pada skema temuan perlu dicek terhadap 2.3. Metrik temuan ganda pada rumusan 3 mungkin terdampak.</td><td>Dibahas sebelum naskah diubah (D5)</td></tr>
+      <tr><td><strong>Raihaan</strong></td><td>Aturan ibu–bayi tercatat sebagai tugas Danendra pada <code>Penyelarasan</code>. Bila aturan itu keluar dari bidang Danendra, alasan frasa “lintas episode” pada judul Raihaan perlu ditinjau. Kebutuhan ekspor menyempit menjadi isian diagnosis dan tindakan resume medis serta entri CPPT.</td><td>Dibahas sebelum naskah diubah (D4)</td></tr>
+      <tr><td><code>Penyelarasan Pemahaman Capstone.md</code></td><td>Status rawat jalan, daftar jenis, status Z37 (“Masuk”), dan pembagian aturan</td><td>Diperbarui oleh tim setelah keputusan</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="keputusan">
+  <h2>7. Keputusan yang diminta</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>ID</th><th>Pertanyaan</th><th>Pilihan</th><th>Rekomendasi</th><th>Diputuskan oleh</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>D1</strong></td><td>Objek dan jenis ketidaksesuaian penelitian individual</td><td>Opsi A, B, atau C; pada Opsi A, arah CPPT ke resume medis ditambahkan atau tidak</td><td>Opsi A, satu arah</td><td>Danendra, dikonfirmasi pembimbing; daftar jenis capstone oleh tim</td><td><span class="chip hot">MENUNGGU PEMBIMBING</span> Opsi A satu arah diterapkan</td></tr>
+      <tr><td><strong>D2</strong></td><td>Jenis perawatan pada pertanyaan penelitian 1 dan 2</td><td>Rawat inap saja, atau rawat inap dan rawat jalan bersyarat seperti sekarang</td><td>Rawat inap saja</td><td>Danendra dan pembimbing; tim karena rawat jalan termasuk lingkup capstone</td><td><span class="chip hot">MENUNGGU PEMBIMBING</span> rawat inap saja diterapkan</td></tr>
+      <tr><td><strong>D3</strong></td><td>Mekanisme penggabungan dikeluarkan dari Bab I</td><td>Ya atau tidak</td><td>Ya</td><td>Danendra dan pembimbing</td><td><span class="chip hot">MENUNGGU PEMBIMBING</span> diterapkan</td></tr>
+      <tr><td><strong>D4</strong></td><td>Aturan di luar pertanyaan penelitian 1 (Z37, rawat inap kurang dari 6 jam, ibu–bayi, ketepatan kode)</td><td>Tetap dibangun Danendra tanpa dievaluasi, dipindahkan ke anggota lain, atau ditunda</td><td>Dibahas tim; tidak diputuskan sepihak karena berdampak pada judul Raihaan</td><td>Tim</td><td><span class="chip">MENUNGGU ANGGOTA</span></td></tr>
+      <tr><td><strong>D5</strong></td><td>Definisi temuan yang sama menjadi per butir diagnosis atau tindakan</td><td>Ya atau tidak</td><td>Ya</td><td>Danendra dan Abizzar</td><td><span class="chip">MENUNGGU ANGGOTA</span> sudah ditulis di I.5 langkah 3</td></tr>
+      <tr><td><strong>D6</strong></td><td>Peran LLM pada M1</td><td>Tetap memakai LLM atau tanpa LLM</td><td>Dikaji setelah contoh ekspor SIMRS diterima</td><td>Danendra</td><td><span class="chip">DIPUTUSKAN</span> sementara: M1 tetap berbasis LLM sampai contoh ekspor SIMRS diterima</td></tr>
+      <tr><td><strong>D7</strong></td><td>Verifikasi alasan Z37</td><td>Membuka tiga sampai lima berkas secara manual dan bertanya kepada koder RSIA</td><td>Dikerjakan sebelum rapat tim</td><td>Danendra dan Abizzar, ditanyakan ke RSIA mitra</td><td><span class="chip">MENUNGGU DATA</span></td></tr>
+      <tr><td><strong>D8</strong></td><td>Judul individual (“… Pemeriksaan Konsistensi Dokumentasi Klinis …”) lebih luas daripada cakupan baru</td><td>Dipertahankan atau disempitkan</td><td>Disempitkan, misalnya “… Pemeriksaan Dukungan CPPT terhadap Diagnosis dan Tindakan pada Resume Medis …”</td><td>Danendra dan pembimbing</td><td><span class="chip hot">TERBUKA</span> judul sementara dipertahankan</td></tr>
+    </tbody>
+  </table></div>
+  <p class="aside">Hal terkait yang diputuskan terpisah: ambang <em>precision</em> pada Bab I (0,80 dan lebih tinggi daripada setiap komponen) berbeda dengan usulan awal <code>Penyelarasan</code> (presisi ≥ 0,70). Ambang ini tidak diubah oleh usulan ini dan perlu disepakati bersama pembimbing.</p>
+</section>
+
+<section id="risiko">
+  <h2>8. Risiko dan batas usulan</h2>
+  <ol class="risk">
+    <li><strong>Kasus positif dapat sedikit.</strong> Bila hampir semua butir didukung CPPT, label “tidak didukung” menjadi jarang dan interval kepercayaan melebar. Prevalensinya perlu dihitung pada data pengembangan di T1. Bila terlalu sedikit, pertimbangkan penambahan arah CPPT ke resume medis (D1) atau penambahan data.</li>
+    <li><strong>Data <em>pending</em> hanya mencakup satu bulan di satu rumah sakit.</strong> Data ini dipakai untuk menentukan prioritas, bukan bukti sebab-akibat. Bab I tetap tidak mengasumsikan hubungan sebab-akibat.</li>
+    <li><strong>Teks CPPT tidak ada pada berkas klaim.</strong> Risiko R1 pada Bab IV tetap berlaku. Penyempitan mengurangi isian yang dibutuhkan, tetapi tidak menghapus risiko ini.</li>
+    <li><strong>Kontribusi dapat tampak lebih kecil.</strong> Jawaban yang disiapkan: cakupan dipilih berdasarkan data dan kelayakan waktu, sedangkan jenis lain menjadi saran penelitian lanjutan.</li>
+    <li><strong>Pemeriksaan berkas bersifat otomatis.</strong> Isi halaman berupa gambar tidak terbaca, sehingga butir 2.3 tentang Z37 masih berupa indikasi.</li>
+  </ol>
+</section>
+
+<section id="klaim">
+  <h2>9. Catatan klaim dan bukti</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>ID</th><th>Klaim</th><th>Sumber dan lokasi</th><th>Status</th><th>Tindakan</th></tr></thead>
+    <tbody>
+      <tr><td><strong>K1</strong></td><td>Terdapat 49 klaim <em>pending</em> unik pada Mei 2026: 31 rawat jalan dan 18 rawat inap; rawat inap mencakup 90,8% nilai pengajuan tertunda</td><td>Data klaim <em>pending</em> Mei 2026, kolom NOSEP, RIRJ, dan BYPENGAJUAN; dihitung ulang 7 Desember 2026</td><td><span class="chip">TERVERIFIKASI</span> cocok dengan <code>Penyelarasan</code></td><td>Dipakai pada I.1 dan III.1</td></tr>
+      <tr><td><strong>K2</strong></td><td>Ke-31 klaim rawat jalan memiliki satu alasan, yaitu Z37 tidak diinput</td><td>Kolom ALASANPENDING</td><td><span class="chip">TERVERIFIKASI</span></td><td>—</td></tr>
+      <tr><td><strong>K3</strong></td><td>Ke-18 klaim rawat inap berjenis “Konfirmasi kode diagnosa atau prosedur tidak tepat” (11 Console Algoritma, 6 tidak didukung bukti pelayanan, 1 belum sesuai Standar Pelayanan)</td><td>Kolom JNSPENDING</td><td><span class="chip">TERVERIFIKASI</span></td><td>—</td></tr>
+      <tr><td><strong>K4</strong></td><td>Tidak ada alasan yang menyebut kontradiksi CPPT dan resume medis atau ketidaksesuaian urutan waktu</td><td>Kolom ALASANPENDING, dibaca seluruhnya</td><td><span class="chip">TERVERIFIKASI</span> penafsiran teks alasan</td><td>—</td></tr>
+      <tr><td><strong>K5</strong></td><td>Kata “CPPT” atau “catatan perkembangan” tidak terdapat pada 182 berkas klaim</td><td>Lapisan teks PDF di <code>RSIA-source/RANAP</code> dan <code>RSIA-source/RAJAL</code></td><td><span class="chip hot">DIDUKUNG SEBAGIAN</span> halaman berupa gambar tidak terbaca</td><td>Dikonfirmasi bersama bagian <em>Health Data</em></td></tr>
+      <tr><td><strong>K6</strong></td><td>Berkas klaim Z37 merupakan kunjungan kontrol, dan persalinannya tercatat pada episode sebelumnya</td><td>Lapisan teks 31 berkas: Z48 pada 31 berkas, kata “kontrol” pada 31 berkas, dan kata “persalinan” atau “partus” pada 0 berkas</td><td><span class="chip hot">BELUM DIVERIFIKASI</span></td><td>D7</td></tr>
+      <tr><td><strong>K7</strong></td><td>Pengodean INA-CBG mengambil diagnosis dan tindakan dari resume medis</td><td>Kementerian Kesehatan Republik Indonesia (2021, hlm. 23), sudah dirujuk pada I.1</td><td>Dirujuk dari Bab I; halaman tidak dibuka ulang pada penyusunan usulan ini</td><td>—</td></tr>
+      <tr><td><strong>K8</strong></td><td>Isi arahan bimbingan pada tabel 2.1</td><td>Transkrip bimbingan 30 November 2026 pada stempel waktu yang disebut</td><td><span class="chip">TERVERIFIKASI</span> transkrip dibaca seluruhnya</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="penerapan">
+  <h2>10. Status penerapan (7 Desember 2026)</h2>
+  <p>Penulis menyetujui penerapan usulan, lalu memutuskan empat hal: definisi temuan yang sama ditulis per butir (D5), M1 tetap berbasis LLM (D6), judul dipertahankan sementara (D8), dan perubahan diterapkan sampai docx dan PDF.</p>
+  <ul>
+    <li><strong>Berkas yang diubah:</strong> <code>bab1/Bab_I_Draft.md</code>, <code>bab3/Bab_III_Draft.md</code>, <code>bab4/Bab_IV_Draft.md</code>, <code>modular/TA1 bab 1.docx</code>, <code>modular/TA1 bab 3.docx</code>, <code>modular/TA1 bab 4.docx</code>, kerangka gabungan Bab1-Bab2, gabungan Bab 1–3 dan Bab 1–4 beserta PDF-nya, Gambar III.1, <code>tools/render_gambar_III_1.py</code>, dan <code>tools/build_bab34_docx.py</code>. Rincian ada di <code>bab3/Laporan_Audit_Revisi_Bab_III.md</code>, bagian “Pembaruan: penerapan penyempitan cakupan”.</li>
+    <li><strong>Penyesuaian terhadap bagian 5:</strong>
+      <ul>
+        <li>Kalimat “kedua komponen memeriksa seluruh butir yang sama” pada I.2 dan I.5 langkah 3 bertentangan dengan P4, sehingga diganti dengan kalimat yang tidak mengunci cakupan aturan.</li>
+        <li>Frasa “kombinasi <em>union</em>” pada I.5 langkah 4 ikut diganti.</li>
+        <li>R5 pada Bab IV disesuaikan.</li>
+        <li>Bab III dipadatkan agar tetap 3 halaman: uraian M0, penjelasan notasi UML, dan sel P4 diringkas.</li>
+        <li>Huruf Tabel III.1 kembali 9 pt.</li>
+        <li>Data Mei 2026 dicantumkan sebagai catatan yang ditambatkan pada aktivitas verifikasi di Gambar III.1, bukan pada cabang “[tertunda]”, agar tidak menabrak label.</li>
+      </ul></li>
+    <li><strong>Hasil pemeriksaan:</strong>
+      <ul>
+        <li>Bab III tetap 3 halaman pada render Word (gabungan hlm. 41–43), dan Bab IV tetap mulai hlm. 44.</li>
+        <li>Istilah lama tidak tersisa di PDF.</li>
+        <li>Linter bahasa melaporkan MEDIUM 0 dan LOW 0.</li>
+      </ul></li>
+    <li><strong>Masih terbuka:</strong>
+      <ul>
+        <li>D1–D3 menunggu konfirmasi pembimbing.</li>
+        <li>D4 dan D5 menunggu anggota tim.</li>
+        <li>D7 menunggu data.</li>
+        <li>D8 menunggu pembahasan dengan pembimbing.</li>
+        <li>Ambang <em>precision</em> (0,80 dibanding 0,70) belum disepakati.</li>
+        <li>Konsistensi dengan proposal Raihaan dan Abizzar belum dapat diverifikasi.</li>
+      </ul></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">Sumber naskah: <code>bab1/Usulan_Penyempitan_Cakupan.md</code>, 7 Desember 2026. Halaman ini memuat isi yang sama dalam bentuk yang lebih mudah dibaca.</footer>
+
+<script>
+{
+  for (const el of document.querySelectorAll('.usq[data-n]')) {
+    const n = +el.dataset.n;
+    el.innerHTML = Array.from({length: n}, (_, i) => '<i style="animation-delay:' + (i * 18) + 'ms"></i>').join('');
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', n + ' klaim');
+  }
+  for (const t of document.querySelectorAll('table.stack')) {
+    const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    for (const tr of t.querySelectorAll('tbody tr')) {
+      [...tr.children].forEach((td, i) => { if (!td.dataset.l) td.dataset.l = heads[i] || ''; });
+    }
+  }
+}
+</script>
+</body>
+</html>

@@ -48,12 +48,6 @@ Tabel II.1. Kelompok variabel dataset rawat inap menurut KMK HK.01.07/MENKES/142
 
 Diagnosis awal menggambarkan kondisi pasien saat masuk sebelum pemeriksaan lanjutan, sedangkan diagnosis akhir primer dan sekunder merupakan keputusan DPJP ketika pasien akan dipulangkan. Rencana rawat serta instruksi medik dan keperawatan dicatat sebagai teks bebas. Dataset rawat inap tersebut tidak memuat variabel khusus untuk CPPT atau catatan perkembangan harian.
 
-Keterkaitan dokumen yang diatur dalam regulasi pada satu episode rawat inap dan alurnya menuju klaim digambarkan pada Gambar II.1.
-
-![Gambar II.1](gambar/gambar-II-1.png)
-
-Gambar II.1. Dokumen dalam satu episode rawat inap dan alurnya menuju klaim (disusun dari Permenkes 24/2022, Permenkes 26/2021, KMK 1423/2022, dan KMK 1596/2024)
-
 ### II.1.5 Pengodean dan Verifikasi Klaim INA-CBG
 
 Permenkes 26/2021 menetapkan bahwa pengelompokan INA-CBG didasarkan pada kode diagnosis akhir dan tindakan. Pengodean diagnosis menggunakan ICD-10 versi 2010, sedangkan pengodean tindakan menggunakan ICD-9-CM versi 2010. Sistem tersebut menghasilkan 1.075 kelompok kasus, terdiri atas 786 kelompok rawat inap dan 289 kelompok rawat jalan. Sumber utama data pengodean adalah diagnosis dan tindakan dalam resume medis, sedangkan berkas rekam medis dapat diperiksa apabila diperlukan. Ketepatan kode diagnosis dan tindakan berpengaruh terhadap hasil pengelompokan dalam aplikasi INA-CBG (hlm. 23).

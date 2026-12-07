@@ -2,7 +2,7 @@
 
 Tanggal: 16 November 2026. Dikerjakan oleh sesi biasa (bukan agent a01–a13). `memory/**` tidak diubah.
 
-**STATUS: SIAP DITINJAU.** Bab III memenuhi batas 3 halaman dan seluruh butir isi yang diminta. Atas persetujuan pengguna, Bab I Markdown dan Bab IV kemudian diselaraskan ke dua pertanyaan penelitian (butir 6). Keputusan tim dan pembimbing pada butir 7 masih terbuka.
+**STATUS (7 Desember 2026): `DRAF` · `MENUNGGU KONFIRMASI PEMBIMBING`** setelah penerapan penyempitan cakupan (bagian terakhir laporan ini). Status awal 16 November: **SIAP DITINJAU.** Bab III memenuhi batas 3 halaman dan seluruh butir isi yang diminta. Atas persetujuan pengguna, Bab I Markdown dan Bab IV kemudian diselaraskan ke dua pertanyaan penelitian (butir 6). Keputusan tim dan pembimbing pada butir 7 masih terbuka.
 
 ## 1. Ringkasan revisi
 
@@ -200,3 +200,98 @@ Rincian ada di `bab1/Catatan_Revisi_Handoff_Bab_III.md` bagian G. Perubahan: pan
 ## Pembaruan: tanggapan Abizzar (30 November 2026)
 
 Rincian ada di `bab1/Catatan_Revisi_Handoff_Bab_III.md` bagian H. Definisi temuan yang sama memakai kriteria taksonomi dan lokasi bukti beririsan pada isian dan revisi yang sama; kontrak keluaran memuat isi penanda selesai serta ID pemeriksaan, waktu dibuat, versi aturan atau model, kriteria taksonomi, dan peran lokasi bukti; "resume medis atau padanannya" menjadi "resume medis". Lebar Gambar III.1 menjadi 14,0 cm (perintah build: `--figure-width 14.0`). Render Word: hlm. 12–14, sisa sekitar 7 pt.
+
+## Pembaruan: tindak lanjut bimbingan 30 November 2026 (1 Desember 2026)
+
+Sumber masukan: transkrip bimbingan TA daring 30 November 2026 (Pak Satrio dan Bu Latifa). Masukan yang ditujukan kepada Danendra ada pada 0:13:50–0:21:42 dan 0:42:05–0:58:07; komentar diagram kepada Raihaan (0:31:33–0:39:00) dan Abizzar (1:06:43–1:14:53) dinyatakan berlaku sama. Versi sebelum revisi ini disimpan di `bab3/arsip/Bab_III_Draft_sebelum_bimbingan_30Nov.md`, diagram blok lama di `bab3/arsip/gambar-III-1_diagram_blok_lama.png`.
+
+### Perubahan dan dasarnya
+
+| Butir | Perubahan | Dasar (stempel waktu transkrip) |
+| --- | --- | --- |
+| Gambar masalah | Gambar III.1 baru: diagram aktivitas berlajur (tenaga kesehatan dan DPJP; rumah sakit; verifikator BPJS Kesehatan) yang menunjukkan alur dokumen rawat inap menuju klaim dan catatan titik masalah. Isi tiap aktivitas dicek ke Permenkes 26/2021 hlm. 8–9 (tugas dokter, koder, verifikator) dan ke klaim Bab I yang sudah berhalaman. Alur klaim tertunda dinyatakan disederhanakan karena tidak ada pada halaman regulasi tersebut. | Pak Satrio 0:31:33, 0:50:42, 1:09–1:11; Bu Latifa 0:40:15 |
+| Gambar berbasis regulasi | Gambar III.1 mengambil peran Gambar II.1 (alur yang disusun penulis dari regulasi), yang menurut pembimbing termasuk analisis, bukan studi literatur. Gambar II.1 di Bab II belum dihapus (lihat isu terbuka). | Pak Satrio 1:12:41–1:14:02 |
+| Definisi "tidak sesuai" | III.1 kini menyebut empat kategori subbab I.1 dan pengecualian perbedaan karena perkembangan klinis (bunyi kepastian mengikuti Bab I: "dapat dijelaskan … tidak otomatis"). | Bu Latifa 0:14:46 |
+| Persoalan rancangan | Daftar P1–P4 dipindah dari III.1 ke Tabel III.1 (III.2.1) karena merupakan persoalan solusi, bukan masalah. P1 lama (pemicu per entri/per episode/bertingkat) dihapus karena pilihan implementasi; P2–P4 lama menjadi P1–P3. Tabel menjadi tiga kolom (Persoalan; Alternatif dan pilihan awal; Alasan dan batas). | Pak Satrio 0:52:27–0:54:28, 1:07:51–1:09 |
+| Abstraksi M0 | M0 diuraikan secara fungsional: memulai pemeriksaan saat ada dokumen baru atau berubah, atau saat pemeriksaan penuh diminta; cara mengenali perubahan ditetapkan saat implementasi. | Pak Satrio 0:51:31–0:54:28 |
+| Diagram solusi | Diagram blok diganti Gambar III.2: diagram aktivitas UML dengan satu sudut pandang, lajur per bagian capstone tanpa nama anggota, simpul awal dan akhir, M0 sebagai aksi terima peristiwa, fork/join untuk M2a dan M2b, objek data "temuan mentah", dan putaran perbaikan. Label detail implementasi (pengenal, *evidence locator*, "satu versi per episode") dihapus. M3 dan M4 tidak digambar karena hanya dipakai untuk evaluasi; teks III.2 menyatakannya. | Pak Satrio 0:36:31–0:39:00, 0:47:41, 0:50:42; Bu Latifa 0:54:31 |
+| Penjelasan gambar | III.2.2 menjelaskan notasi yang tidak baku (segi lima bertakik, kotak bersudut tajam), alur, dan penanggung jawab bagian; gambar dirujuk dari teks. | Pak Satrio 1:14:53 |
+| Kontrak antarbagian | Diringkas menjadi masukan dan keluaran inti; kriteria temuan ganda merujuk subbab I.5 (sudah memuat definisi yang sama). | Pak Satrio 1:07:51–1:09, 1:22:50 |
+| III.2.3 | Dihapus. Isinya sudah ada di subbab I.5 (tahapan, pembekuan konfigurasi) dan Bab IV (T1–T4, gerbang pembekuan, risiko R4 untuk LLM lokal/*cloud*). Pernyataan bias pemeriksaan informal penulis (D-124) dipertahankan sebagai satu klausa di III.2.2. | Bu Latifa 1:15:22–1:17:47; Pak Satrio 1:20–1:24 |
+
+Rincian yang tidak lagi ada di naskah Bab III tetapi tetap tercatat: kode kelompok ibu–bayi terverifikasi dan cap waktu pengajuan klaim pada kontrak masukan; penanda selesai pemeriksaan, penyimpanan temuan mentah di layanan *Health Data*, ID temuan, versi aturan atau model, dan unsur *evidence locator* pada kontrak keluaran. Sumbernya: `bab1/Catatan_Revisi_Handoff_Bab_III.md` (bagian E–H) dan Tabel IV.1 (T1–T3).
+
+### Perubahan pendukung
+
+- Bab IV: rujukan "pemicu bertingkat (subbab III.2.1)", "langkah 1–4/5 subbab III.2.3", dan "subbab III.2.2" (daftar modul) diganti agar sesuai struktur Bab III yang baru. Tidak ada perubahan substansi jadwal atau risiko.
+- `tools/build_bab34_docx.py`: mendukung baris gambar Markdown `![..](path){width=..}` sehingga satu bab dapat memuat beberapa gambar; Tabel III.1 tiga kolom; daftar pustaka Bab III menambah Kementerian Kesehatan (2021, 2022b, 2024) yang dikutip pada Gambar III.1.
+- `tools/build_gabungan.py`: gambar Bab III dan IV disalin otomatis dari docx modular; argumen `--figure` dan `--figure4` tidak dipakai lagi.
+- `tools/uml_activity.py` (baru), `tools/render_gambar_III_1.py` (kini gambar masalah), `tools/render_gambar_III_2.py` (baru, gambar solusi).
+
+### Verifikasi
+
+- Render Microsoft Word: Bab III 3 halaman (TA1 bab 3 hlm. 12–14; baris terakhir pada y = 750 pt dari batas sekitar 754 pt, sehingga cadangan hampir nol). Dokumen gabungan: Bab III hlm. 41–43, Bab IV mulai hlm. 44; kedua gambar Bab III tersalin pada hlm. 41 dan 43.
+- PDF modular Bab IV tetap 18 halaman.
+
+### Isu terbuka
+
+1. Penyempitan objek informasi atau kategori berdasarkan penyebab klaim tertunda yang paling sering (Bu Latifa 0:17:19–0:21:42). Butuh data dari RSIA melalui Abizzar dan keputusan bersama pembimbing; berdampak pada Bab I (tujuan khusus 1, pertanyaan penelitian 1, I.4). Status: `MENUNGGU KONFIRMASI PEMBIMBING`. Diterapkan 7 Desember 2026; lihat bagian "Pembaruan: penerapan penyempitan cakupan".
+2. Diagram aktivitas dan dokumen bersama capstone (Bu Latifa 0:54:31; Pak Satrio 0:56:13–0:57:34). Lajur bagian Raihaan dan Abizzar pada Gambar III.2 ditulis penulis dan belum dicocokkan dengan Bab III mereka. Status: `MENUNGGU KEPUTUSAN TIM`; konsistensi lintas proposal `BELUM DAPAT DIVERIFIKASI`.
+3. ~~Gambar II.1 masih ada di Bab II.~~ Selesai 1 Desember 2026 atas persetujuan pengguna ("Ya, hapus"); lihat bagian berikut.
+4. Alur internal RSIA (SIMRS, rekap bulanan, pengiriman ulang klaim tertunda) baru berupa keterangan lisan anggota tim pada bimbingan; belum dimasukkan ke naskah sampai dikonfirmasi.
+5. Kebolehan lampiran pada TA1 untuk menampung rincian kontrak (Pak Satrio 1:14:05 juga belum yakin). Perlu dicek ke templat atau tim TA.
+
+## Pembaruan: penghapusan Gambar II.1 dari Bab II (1 Desember 2026)
+
+Dasar: Pak Satrio (1:12:41–1:14:02) menyatakan gambar alur yang disusun penulis dari regulasi adalah interpretasi penulis sehingga termasuk analisis (Bab III), bukan studi literatur. Perannya kini diambil Gambar III.1. Persetujuan pengguna: "Ya, hapus".
+
+- Yang dihapus dari Bab II: kalimat pengantar "Keterkaitan dokumen … digambarkan pada Gambar II.1.", paragraf gambar, keterangan Gambar II.1, dan entri daftar gambarnya (docx modular). Isi subbab II.1.4 lainnya, termasuk Tabel II.1, tidak berubah.
+- Penomoran ulang: Gambar II.2 → II.1 (struktur resume medis SATUSEHAT), II.3 → II.2 (struktur graf FHIR), II.4 → II.3 (alur dasar RAG), pada keterangan dan rujukan teks. Berkas gambar diganti nama dengan nomor yang sama; berkas Gambar II.1 lama diarsipkan di `bab2/gambar/arsip/`.
+- Berkas yang diubah: `13523136-Proposal-IF4091-Capstone-Individu-2026-Draft-Bab1-Bab2.docx` dan PDF-nya, `modular/TA1 bab 2.docx` dan PDF-nya, `bab2/II.1_*.md`, `bab2/II.2_*.md`, `bab2/II.4_*.md`. Dokumen gabungan Bab 1–3 dan Bab 1–4 serta docx modular Bab III–IV (yang memakai `TA1 bab 2.docx` sebagai kerangka) dibangun ulang.
+- Tidak diubah: `bab2/Bab_II_Revisi_Notulensi.md` (DRAFT 6, struktur subbabnya berbeda dari docx dan masih memuat Gambar II.1 versi Mermaid) dan `bab2/Bab_II_Migrasi.docx` (berkas migrasi lama). Keduanya bukan sumber docx resmi saat ini.
+- Verifikasi PDF: tidak ada sisa teks Gambar II.1 lama; rujukan Gambar II.1–II.3 masing-masing 2 kali pada docx resmi Bab I–II (teks dan keterangan) dan 3 kali pada modular serta gabungan (ditambah daftar gambar); tidak ada lagi Gambar II.4. Nomor halaman daftar isi Bab I–II tidak berubah (Gambar II.1 lama hanya setinggi sekitar 1 cm). Gabungan: Bab III tetap hlm. 41–43, Bab IV mulai hlm. 44; TA1 bab 3 tetap 3 halaman.
+- Temuan yang sudah ada sebelumnya dan tidak diubah: daftar gambar docx resmi Bab I–II masih berupa *placeholder* "<jika diperlukan>", dan daftar tabelnya memuat "Tabel II.1. Perbandingan karya terdahulu …" yang tidak ada di badan dokumen (dilaporkan `refresh_daftar.py`). Dokumen gabungan menyusun daftar gambar dan tabel sendiri sehingga tidak terdampak.
+
+## Pembaruan: penerapan penyempitan cakupan (7 Desember 2026)
+
+Dasar: `bab1/Usulan_Penyempitan_Cakupan.md` (Opsi A), yang disusun dari bimbingan 30 November 2026 dan data klaim *pending* Mei 2026 (agregat). Persetujuan pengguna: "Lakukan usulan", lalu jawaban atas empat pertanyaan pada sesi yang sama: definisi temuan yang sama ditulis per butir; M1 tetap berbasis LLM; judul individual dipertahankan; perubahan diterapkan sampai docx dan PDF. Sesi biasa (bukan agent a01–a13); `memory/**` tidak diubah.
+
+### Keputusan yang diterapkan dan statusnya
+
+| ID | Keputusan | Status |
+| --- | --- | --- |
+| D1 | Objek penelitian individual: dukungan CPPT terhadap setiap diagnosis dan tindakan pada resume medis, satu arah (resume medis ke CPPT) | Diterapkan atas persetujuan penulis; `MENUNGGU PEMBIMBING` |
+| D2 | Pertanyaan penelitian 1 dan 2 hanya untuk rawat inap (termasuk IGD yang menjadi bagian episode rawat inap) | Diterapkan; `MENUNGGU PEMBIMBING`, dan tim perlu tahu karena rawat jalan termasuk lingkup capstone |
+| D3 | Mekanisme *union* lalu deduplikasi dikeluarkan dari Bab I; tetap pilihan awal P3 di Tabel III.1 | Diterapkan; `MENUNGGU PEMBIMBING` |
+| D4 | Aturan di luar pertanyaan penelitian 1 (Z37, rawat inap kurang dari 6 jam, ibu–bayi, ketepatan kode) | Tidak ditulis di naskah; `MENUNGGU ANGGOTA` |
+| D5 | Dua temuan sama bila menunjuk butir diagnosis atau tindakan yang sama pada isian dan revisi resume medis yang sama (I.5 langkah 3) | Ditulis di naskah; `MENUNGGU ANGGOTA` (persetujuan Abizzar) |
+| D6 | M1 tetap berbasis LLM; P1, kalimat validitas III.2.2, T2, dan R4 tidak diubah | `DIPUTUSKAN` sementara; dikaji ulang setelah contoh ekspor SIMRS diterima |
+| D7 | Verifikasi alasan Z37 (kemungkinan lintas episode) | `MENUNGGU DATA`; naskah hanya memuat label alasan verifikator |
+| Judul | Judul individual "Pengembangan dan Evaluasi Komponen Analisis Semantik untuk Pemeriksaan Konsistensi Dokumentasi Klinis dalam Mendukung Kesiapan Klaim BPJS" dipertahankan, meskipun lebih luas daripada isi | `TERBUKA`, dibahas dengan pembimbing |
+
+Ambang *precision* (Bab I 0,80 dan lebih tinggi daripada setiap komponen; usulan awal `Penyelarasan` 0,70) tidak diubah dan tetap perlu disepakati bersama pembimbing.
+
+### Perubahan naskah
+
+- **Bab I** (`bab1/Bab_I_Draft.md`, `modular/TA1 bab 1.docx`, kerangka gabungan Bab1-Bab2): 24 penggantian kalimat melalui `tools/replace_paragraphs.py` dan penghapusan empat butir daftar kategori. Yang berubah: paragraf data *pending* dan paragraf kategori I.1, paragraf terakhir I.1, I.2 paragraf pertama dan kedua, pengantar pertanyaan penelitian, pertanyaan penelitian 1 dan 2, tujuan utama, tujuan khusus 1 dan 3, kalimat pelaporan terpisah di I.3, I.4 butir 1–4, 7, dan 9, serta I.5 langkah 2–5.
+- **Bab III:** paragraf kedua dan ketiga III.1; Gambar III.1 (titik masalah baru dan catatan data agregat Mei 2026 yang ditambatkan pada aktivitas verifikasi; keterangan sumber gambar ditambah data klaim *pending*); kalimat M3 di III.2; Tabel III.1 menjadi empat persoalan dengan P4 (cakupan aturan *rule-based*); kontrak keluaran III.2.2 memuat butir yang dipersoalkan dan jenis ketidaksesuaian.
+- **Bab IV:** T1 (definisi operasional dukungan CPPT serta daftar diagnosis dan tindakan untuk aturan), T3 (kriteria dukungan untuk daftar terpilih), T6 (pelaporan rawat inap dan rawat jalan terpisah dihapus; "di luar taksonomi" menjadi "di luar definisi ketidaksesuaian"), dan R5 ("draf definisi kategori" menjadi "draf definisi operasional dukungan CPPT").
+
+### Perbedaan dari teks draf usulan
+
+- I.2 paragraf kedua dan I.5 langkah 3: draf usulan menulis bahwa kedua komponen memeriksa "seluruh butir yang sama". Kalimat itu bertentangan dengan P4 (aturan *rule-based* hanya untuk daftar terpilih). Naskah memakai "Kedua komponen memeriksa diagnosis dan tindakan pada pasangan CPPT dan resume medis yang sama …" dan "… cakupan aturan *rule-based* dijelaskan pada subbab III.2.1".
+- I.5 langkah 4: frasa "kombinasi *union*" yang terlewat di draf usulan juga diganti menjadi "kombinasi keduanya".
+- Bab III dipadatkan agar tetap 3 halaman: kalimat pertama III.1 paragraf kedua diringkas (keterangan bahwa Gambar III.1 mengikuti regulasi dan menyederhanakan alur klaim tertunda tetap ada); kalimat "dasar yang dicatat dengan istilah lain atau pada waktu berbeda tetap dihitung sebagai dukungan" menggantikan kalimat definisi yang lebih panjang; uraian M0 tidak lagi menyebut cara mengenali perubahan (detail implementasi); sel P4 diringkas; penjelasan notasi UML (segi lima bertakik, kotak objek) di III.2.2 dihapus.
+- R5 di Bab IV tidak disebut dalam draf usulan, tetapi memuat "definisi kategori" dan disesuaikan.
+
+### Perubahan pendukung
+
+- `tools/render_gambar_III_1.py`: teks catatan titik masalah dan catatan data baru.
+- `tools/build_bab34_docx.py`: huruf Tabel III.1 kembali 9 pt (sama dengan tabel Bab IV, sesuai keputusan 16 November; versi 1 Desember memakai 12 pt tanpa catatan alasan) dengan lebar kolom 2000/2600/3725 dxa; baris tabel Bab III tidak lagi boleh terpotong halaman, sedangkan baris tabel Bab IV tetap boleh.
+
+### Verifikasi
+
+- Render Microsoft Word: Bab III 3 halaman (TA1 bab 3 hlm. 1–3 isi bab; baris terakhir pada y = 712 pt dari batas sekitar 754 pt, cadangan sekitar dua baris); Tabel III.1 terbagi di antara baris P3 dan P4 dengan kepala tabel diulang. Gabungan Bab 1–4: Bab III hlm. 41–43, Bab IV mulai hlm. 44 (53 halaman); gabungan Bab 1–3 49 halaman; PDF modular Bab I 21, Bab III 16, Bab IV 18 halaman; kerangka Bab1-Bab2 46 halaman.
+- Pencarian teks PDF (keenam berkas): tidak ada lagi "empat kategori", "keempat kategori", *Omission*, *Contextual/temporal*, "union lalu", "putusan biner", "rawat jalan secara terpisah", "taksonomi", "setiap jenis perawatan", atau "definisi kategori". Penomoran daftar Bab I (tujuan khusus 1–5, batasan 1–9, metodologi 1–5) tetap berurutan setelah empat butir kategori dihapus.
+- `scripts/lint_prose.py`: Bab I, III, dan IV masing-masing MEDIUM 0 dan LOW 0; INFO pada pertanyaan penelitian 1 (62 kata).
+- Belum diperiksa: konsistensi dengan proposal Raihaan dan Abizzar (`BELUM DAPAT DIVERIFIKASI`); Bab II tidak memakai istilah keempat kategori sehingga tidak diubah.

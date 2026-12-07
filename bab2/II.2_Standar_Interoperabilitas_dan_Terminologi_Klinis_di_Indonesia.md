@@ -8,11 +8,11 @@ Server terminologi SATUSEHAT menyediakan ICD-10 untuk diagnosis, Logical Observa
 
 Panduan SATUSEHAT untuk modul rawat inap versi 6.0, tertanggal 10 Januari 2026, menetapkan urutan pengiriman data serta resource FHIR yang digunakan. Kunjungan direpresentasikan menggunakan Encounter. Anamnesis dikirim menggunakan Condition, AllergyIntolerance, dan MedicationStatement. Pemeriksaan fisik serta tanda vital menggunakan Observation, sedangkan rencana rawat dan instruksi medik maupun keperawatan menggunakan CarePlan. Diagnosis menggunakan Condition, tindakan menggunakan Procedure, peresepan menggunakan MedicationRequest, dan resume medis menggunakan Composition.
 
-Pemetaan terminologi dalam panduan tersebut menggunakan ICD-10 untuk kode diagnosis, ICD-9-CM untuk tindakan, LOINC untuk tanda vital, SNOMED CT untuk temuan klinis dan lokasi tubuh, serta Kamus Farmasi dan Alat Kesehatan untuk obat. Resume medis dikirim sebagai Composition berjenis LOINC 34105-7 yang terdiri atas tiga belas bagian (section), masing-masing merujuk pada resource lain seperti ditunjukkan pada Gambar II.2. Alur integrasi rawat inap dalam panduan tersebut tidak memuat resource atau bagian khusus untuk CPPT.
+Pemetaan terminologi dalam panduan tersebut menggunakan ICD-10 untuk kode diagnosis, ICD-9-CM untuk tindakan, LOINC untuk tanda vital, SNOMED CT untuk temuan klinis dan lokasi tubuh, serta Kamus Farmasi dan Alat Kesehatan untuk obat. Resume medis dikirim sebagai Composition berjenis LOINC 34105-7 yang terdiri atas tiga belas bagian (section), masing-masing merujuk pada resource lain seperti ditunjukkan pada Gambar II.1. Alur integrasi rawat inap dalam panduan tersebut tidak memuat resource atau bagian khusus untuk CPPT.
 
-![Gambar II.2](gambar/gambar-II-2.png)
+![Gambar II.1](gambar/gambar-II-1.png)
 
-Gambar II.2. Struktur resume medis rawat inap pada Panduan SATUSEHAT versi 6.0 (diolah dari Kementerian Kesehatan Republik Indonesia, 2026)
+Gambar II.1. Struktur resume medis rawat inap pada Panduan SATUSEHAT versi 6.0 (diolah dari Kementerian Kesehatan Republik Indonesia, 2026)
 
 ### II.2.2 Adopsi Terminologi Klinis
 
@@ -38,10 +38,10 @@ Tinjauan tersebut mengidentifikasi beberapa tantangan pembangunan KG berbasis re
 
 Xiao dkk. (2022) membangun KG klinis mengikuti spesifikasi FHIR dalam format Resource Description Framework (RDF). Sistem FHIR-Ontop-OMOP menerjemahkan basis data relasional berstandar Observational Medical Outcomes Partnership Common Data Model (OMOP CDM) menjadi graf virtual melalui lebih dari 100 pemetaan elemen data yang mencakup 11 resource FHIR.
 
-Pada data MIMIC-III, graf yang dihasilkan memuat 46.520 instans Patient, 716.595 Condition, 1.063.525 Procedure, dan 365.181.104 Observation. Penelitian tersebut membandingkan lima pasang kueri SQL dan SPARQL, dan mendapatkan jumlah pasien yang identik. Graf untuk 100 pasien juga dinyatakan sepenuhnya sesuai dengan spesifikasi FHIR RDF. Nilai Condition.code dapat berupa kode SNOMED CT maupun teks. Ilustrasi struktur graf satu episode rawat inap berdasarkan resource FHIR ditunjukkan pada Gambar II.3.
+Pada data MIMIC-III, graf yang dihasilkan memuat 46.520 instans Patient, 716.595 Condition, 1.063.525 Procedure, dan 365.181.104 Observation. Penelitian tersebut membandingkan lima pasang kueri SQL dan SPARQL, dan mendapatkan jumlah pasien yang identik. Graf untuk 100 pasien juga dinyatakan sepenuhnya sesuai dengan spesifikasi FHIR RDF. Nilai Condition.code dapat berupa kode SNOMED CT maupun teks. Ilustrasi struktur graf satu episode rawat inap berdasarkan resource FHIR ditunjukkan pada Gambar II.2.
 
-![Gambar II.3](gambar/gambar-II-3.png)
+![Gambar II.2](gambar/gambar-II-2.png)
 
-Gambar II.3. Ilustrasi struktur graf satu episode rawat inap berdasarkan *resource* FHIR yang dipakai Xiao dkk. (2022) dan Panduan SATUSEHAT (Kementerian Kesehatan Republik Indonesia, 2026)
+Gambar II.2. Ilustrasi struktur graf satu episode rawat inap berdasarkan *resource* FHIR yang dipakai Xiao dkk. (2022) dan Panduan SATUSEHAT (Kementerian Kesehatan Republik Indonesia, 2026)
 
 Kedua penelitian tersebut membahas representasi pengetahuan klinis dari rekam medis pada tingkat konsep, relasi, dan pemetaan data terstandar. Dalam konteks penelitian ini, KG merupakan salah satu pendekatan pendukung yang dapat dipertimbangkan dalam pembangunan RAG. Kontribusinya tidak diklaim secara terpisah apabila tidak dibandingkan melalui pengujian yang sesuai.

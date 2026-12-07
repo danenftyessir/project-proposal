@@ -10,12 +10,14 @@ sebagai pengganti teks panduan templat pada kerangka. Lalu:
     pembaruan nomor halaman entri Bab I-II.
 
 Pemakaian (dari akar repositori):
-    python tools/build_gabungan.py 3 --figure bab3/gambar/gambar-III-1.png
-    python tools/build_gabungan.py 4 --figure bab3/gambar/gambar-III-1.png --figure4 bab4/gambar/gambar-IV-1.png
+    python tools/build_gabungan.py 3
+    python tools/build_gabungan.py 4
+Gambar Bab III dan IV disalin dari docx modular (`modular/TA1 bab 3.docx`, `modular/TA1 bab 4.docx`).
 Hasil: docx dan PDF `...-Draft-Bab1-Bab2-Bab3` atau `...-Draft-Bab1-Bab2-Bab3-Bab4` di akar repositori.
 """
 import argparse
 import copy
+import io
 import re
 import shutil
 import sys
@@ -89,18 +91,22 @@ def chapter_block(chap, tpl_h2, tpl_h3):
     return out
 
 
-def put_figure(block, doc, figure, docpr_id):
-    """Daftarkan gambar pada dokumen gabungan dan arahkan blip blok bab ke sana."""
+def put_figure(block, doc, chap, docpr_start):
+    """Salin setiap gambar blok bab dari docx modularnya ke dokumen gabungan.
+
+    Blip pada blok masih menunjuk rId docx modular; gambar diambil dari sana menurut
+    rId itu, didaftarkan pada dokumen gabungan, lalu blip diarahkan ke rId baru.
+    Bab dengan beberapa gambar (Bab III: gambar masalah dan gambar solusi) didukung."""
+    src_part = Document(str(SRC[chap])).part
     blips = [b for e in block for b in e.iter(qn("a:blip"))]
-    if figure is None:
-        assert not blips, "blok bab memuat gambar, tetapi berkas gambarnya tidak diberikan"
-        return
-    rid, _ = doc.part.get_or_add_image(str(figure))
-    assert len(blips) == 1, f"jumlah gambar pada blok bab: {len(blips)}"
-    blips[0].set(qn("r:embed"), rid)
-    for e in block:
-        for dp in e.iter("{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr"):
-            dp.set("id", str(docpr_id))
+    for b in blips:
+        blob = src_part.related_parts[b.get(qn("r:embed"))].blob
+        rid, _ = doc.part.get_or_add_image(io.BytesIO(blob))
+        b.set(qn("r:embed"), rid)
+    dps = [dp for e in block for dp in
+           e.iter("{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr")]
+    for k, dp in enumerate(dps):
+        dp.set("id", str(docpr_start + k))
 
 
 def add_bibliography(els):
@@ -184,10 +190,10 @@ def build(chap_max, figure, pages, out_path, figure4=None):
     tpl_h2 = next(e for e in els if style(e) == "Heading2" and ptext(e).startswith("Rekam Medis dan"))
     tpl_h3 = next(e for e in els if style(e) == "Heading3" and ptext(e).startswith("Kewajiban dan Isi"))
     new3 = chapter_block(3, tpl_h2, tpl_h3)
-    put_figure(new3, doc, figure, 9001)
+    put_figure(new3, doc, 3, 9001)
     new4 = chapter_block(4, tpl_h2, tpl_h3) if chap_max >= 4 else None
     if new4:
-        put_figure(new4, doc, figure4, 9002)
+        put_figure(new4, doc, 4, 9101)
     for e in els[i3 + 1:i4] + (els[i4 + 1:i_dp] if new4 else els[i4 + 1:i4 + 1]):
         body.remove(e)
     a = els[i3]
@@ -309,8 +315,8 @@ def locate_pages(pdf, keys):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("upto", type=int, choices=[3, 4], help="bab terakhir yang disertakan")
-    ap.add_argument("--figure", type=Path, required=True, help="gambar Bab III")
-    ap.add_argument("--figure4", type=Path, help="gambar Bab IV (Gantt chart)")
+    ap.add_argument("--figure", type=Path, help="tidak dipakai lagi: gambar disalin dari docx modular")
+    ap.add_argument("--figure4", type=Path, help="tidak dipakai lagi: gambar disalin dari docx modular")
     a = ap.parse_args()
     out = OUT[a.upto]
     with tempfile.TemporaryDirectory() as td:
